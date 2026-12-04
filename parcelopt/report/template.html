@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{
+  --bg:#fafaf7; --surface:#ffffff; --ink:#1d1f1c; --muted:#6b6f68; --line:#e4e4dd; --accent:#2f6b4f; --accent-soft:#e6f0ea;
+  --warn:#9a6a12; --warn-soft:#fbf1dc; --ok:#2f6b4f;
+  --zone:#e9b8a8; --core:#9b3d2e; --wing:#d0705a; --drive:#9a9a94; --lane:#5f5f5a; --water:#7fb3e0; --edge:#b9d39a;
+  --farm:#eef3e2; --road:#77786f; --plan-bg:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141513; --surface:#1c1e1b; --ink:#ecece6; --muted:#a3a69e; --line:#2e312c; --accent:#7cc39d; --accent-soft:#1f2d25;
+    --warn:#e2b45c; --warn-soft:#2d2616; --ok:#7cc39d; --plan-bg:#1c1e1b; --farm:#2a3324; --edge:#5d7a45; --road:#55574f;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141513; --surface:#1c1e1b; --ink:#ecece6; --muted:#a3a69e; --line:#2e312c; --accent:#7cc39d; --accent-soft:#1f2d25;
+  --warn:#e2b45c; --warn-soft:#2d2616; --ok:#7cc39d; --plan-bg:#1c1e1b; --farm:#2a3324; --edge:#5d7a45; --road:#55574f;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.wrap{padding-top:40px;padding-bottom:8px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:30px;line-height:1.2;margin:6px 0 6px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:21px;margin:0 0 10px;font-weight:620}
+h3{font-size:15px;margin:0 0 6px;font-weight:620}
+p{margin:0 0 12px}
+.lead{color:var(--muted);max-width:760px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:18px}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{background:none;border:0;color:var(--muted);font:inherit;padding:14px 12px 12px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+nav button:hover{color:var(--ink)}
+section{display:none;padding:28px 0 60px}
+section.on{display:block}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}h1{font-size:25px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat .v{font-size:26px;font-weight:650;letter-spacing:-.01em}
+.stat .l{font-size:13px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:560}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.est{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+svg{display:block;max-width:100%;height:auto}
+.plan{background:var(--plan-bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.pill{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer}
+.pill[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:var(--surface);border:0;font:inherit;font-size:13px;padding:6px 12px;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.r,th.r{text-align:right}
+th{font-weight:560;color:var(--muted);font-size:12.5px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.step{display:flex;gap:14px}
+.step .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:650;font-size:13px}
+.check{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:0}
+.tick{color:var(--ok);font-weight:700}
+.landbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 4px}
+.funnel div{border-radius:8px;padding:10px 14px;margin:0 auto 8px;background:var(--accent-soft);color:var(--accent);text-align:center;font-size:14px}
+#tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 18px rgba(0,0,0,.12);opacity:0;transition:opacity .1s;z-index:20;max-width:240px}
+.bars .row{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:13.5px;cursor:pointer}
+.bars .track{position:relative;height:22px}
+.bars .b{position:absolute;left:0;top:0;height:10px;border-radius:5px}
+.bars .b2{top:12px;height:10px;opacity:.55}
+.bars .row:hover .lbl{color:var(--accent)}
+@media (max-width:560px){.bars .row{grid-template-columns:100px 1fr 60px}}
+footer.wrap{border-top:1px solid var(--line);padding-top:22px;padding-bottom:40px;font-size:12.5px;color:var(--muted)}
+.themebtn{float:right;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;font:inherit;font-size:12px;padding:4px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <button class="themebtn" id="theme" type="button">Theme</button>
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="h1"></h1>
+  <p class="lead" id="lead"></p>
+</header>
+<nav aria-label="Sections"><div class="wrap" role="tablist" id="tabs"></div></nav>
+<main class="wrap">
+
+<section id="s-overview">
+  <div class="grid g4" id="ov-stats"></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h2>The site</h2>
+      <p id="site-text"></p>
+      <div class="plan"><svg id="siteplan" viewBox="__VIEWBOX__"></svg></div>
+    </div>
+    <div class="card">
+      <h2>Estimated margin by proposal <span class="est">estimate</span></h2>
+      <p class="note">Margin before land value and profit tax. Solid bar: standard build cost. Lighter bar: series or prefab build
+      (20 % cheaper construction). Click a row to open the plan.</p>
+      <div class="bars" id="bars"></div>
+      <p class="note" style="margin-top:12px">The manufacturer and build price are not fixed yet, so all money figures are
+      estimates. They are most useful to compare the options with each other.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>What we found</h2>
+    <div class="grid g3" id="found"></div>
+  </div>
+</section>
+
+<section id="s-approach">
+  <h2>How the study works</h2>
+  <p class="lead">Six building blocks work together. None of them needs to be understood in detail to read the results. Together
+  they mean every number in this report comes from the real parcel and the actual rules, not from rules of thumb.</p>
+  <div class="grid g2" style="margin-top:18px" id="steps"></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h3>From many options to a few good ones</h3>
+      <div class="funnel" id="funnel" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h3>The two-part home</h3>
+      <p class="note">The planning rules cap the total floor area of the main buildings on the site. Example District's permit-free rules allow a
+      ground-floor extension behind each main house that does not count towards that cap. Example City has confirmed this for new
+      builds. Every home is therefore designed as two parts.</p>
+      <svg viewBox="0 0 360 165" style="max-width:440px;margin:6px auto 0" aria-label="Diagram of core and wing">
+        <rect x="30" y="30" width="80" height="100" fill="var(--core)" rx="2"/>
+        <line x1="30" y1="80" x2="110" y2="80" stroke="var(--surface)" stroke-width="2"/>
+        <rect x="110" y="80" width="150" height="50" fill="var(--wing)" rx="2"/>
+        <line x1="10" y1="130" x2="350" y2="130" stroke="var(--muted)" stroke-width="1.5"/>
+        <text x="70" y="58" fill="#fff" font-size="12" text-anchor="middle">bedrooms</text>
+        <text x="70" y="108" fill="#fff" font-size="12" text-anchor="middle">entrance</text>
+        <text x="185" y="110" fill="#fff" font-size="12" text-anchor="middle">living · kitchen</text>
+        <text x="70" y="22" fill="var(--muted)" font-size="11.5" text-anchor="middle">Core · 2 storeys</text>
+        <text x="185" y="72" fill="var(--muted)" font-size="11.5" text-anchor="middle">Wing · ground floor</text>
+        <text x="70" y="148" fill="var(--muted)" font-size="10" text-anchor="middle">counts towards</text>
+        <text x="70" y="160" fill="var(--muted)" font-size="10" text-anchor="middle">the floor-area cap</text>
+        <text x="185" y="148" fill="var(--muted)" font-size="10" text-anchor="middle">permit-free,</text>
+        <text x="185" y="160" fill="var(--muted)" font-size="10" text-anchor="middle">outside the cap</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="s-proposals">
+  <h2>The proposals</h2>
+  <p class="lead" id="prop-lead"></p>
+  <div class="pills" id="pills" role="group" aria-label="Choose a proposal"></div>
+  <div class="grid g2">
+    <div>
+      <div class="plan"><svg id="plan" viewBox="__VIEWBOX__"></svg></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card">
+        <h2 id="p-title"></h2>
+        <p class="note" id="p-sub" style="margin-top:-6px"></p>
+        <p id="p-idea"></p>
+        <div id="p-cond"></div>
+      </div>
+      <div class="card">
+        <h3>Each home</h3>
+        <table id="p-home"></table>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h3 style="margin:0">Money <span class="est">estimate</span></h3>
+          <div class="seg" id="costseg"><button data-c="standard" aria-pressed="true">Standard build</button><button data-c="series" aria-pressed="false">Series / prefab</button></div>
+        </div>
+        <table id="p-money" style="margin-top:10px"></table>
+        <p class="note" style="margin-top:10px" id="money-note"></p>
+      </div>
+      <div class="card">
+        <h3>How the land is used</h3>
+        <div class="landbar" id="p-landbar"></div>
+        <table id="p-land"></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s-compliance">
+  <h2>Compliance</h2>
+  <p class="lead" id="comp-lead"></p>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>Checked in every layout</h3><div id="rules"></div></div>
+    <div class="grid" style="align-content:start">
+      <div class="card"><h3>Confirmed</h3><div id="confirmed"></div></div>
+      <div class="card"><h3>To agree with the municipality</h3><div id="agree"></div></div>
+      <div class="card">
+        <h3>Next technical checks</h3>
+        <p class="note">Detailed design will add the usual building-regulation checks (structure, fire safety, daylight, energy) and the
+        site surveys (soil, archaeology, ecology, ground water).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s-market">
+  <h2>What homes sell for in Example District</h2>
+  <p class="lead" id="market-lead"></p>
+  <div class="card" style="margin-top:18px">
+    <svg id="scatter" viewBox="0 0 760 380" aria-label="Price versus living area"></svg>
+    <div class="legend">
+      <span><i style="background:var(--accent)"></i>detached listings</span>
+      <span><i style="background:var(--muted)"></i>terraced listings</span>
+      <span><i style="background:var(--wing)"></i>our proposals (estimated average price)</span>
+      <span>dot size = plot size</span>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:16px" id="market-cards"></div>
+</section>
+
+<section id="s-assumptions">
+  <h2>Assumptions and next steps</h2>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card">
+      <h3>What the money figures assume <span class="est">estimate</span></h3>
+      <table id="assume"></table>
+      <p class="note" style="margin-top:10px">Market references for prefab or modular homes in 2026 are €1,500–2,200 per m². The series figure is
+      therefore a reasonable, not optimistic, case. A real quote will replace both.</p>
+    </div>
+    <div class="card"><h3>Next steps</h3><div id="next"></div></div>
+  </div>
+</section>
+</main>
+<footer class="wrap" id="footer"></footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+/*__DATA__*/
+const fmt = new Intl.NumberFormat('en-GB');
+const eur = v => '€' + fmt.format(Math.round(v / 1000)) + 'k';
+const eurM = v => '€' + (v / 1e6).toFixed(2) + 'M';
+const $ = s => document.querySelector(s);
+const T = DATA.text, S = DATA.site, PR = DATA.proposals;
+const tip = $('#tip');
+function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 14, innerWidth - 260) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; }
+function hideTip(){ tip.style.opacity = 0; }
+let cost = 'standard', current = PR.length ? PR[Math.min(1, PR.length - 1)].id : null;
+const html = (sel, h) => { $(sel).innerHTML = h; };
+
+/* texts */
+html('#eyebrow', T.eyebrow); html('#h1', T.h1); html('#lead', T.lead); html('#site-text', T.site);
+html('#prop-lead', T.prop_lead); html('#comp-lead', T.comp_lead); html('#market-lead', T.market_lead);
+html('#money-note', T.money_note); html('#footer', T.footer);
+html('#found', T.found.map(([h, p]) => `<div><h3>${h}</h3><p class="note">${p}</p></div>`).join(''));
+html('#confirmed', T.confirmed.map(t => `<div class="check"><span class="tick">✓</span><div>${t}</div></div>`).join(''));
+html('#agree', T.agree.length ? T.agree.map(([h, t], i) => `<div class="check"><span class="badge warn">${i+1}</span><div><b>${h}</b> ${t}</div></div>`).join('')
+  : '<p class="note">Nothing beyond the normal permit procedure.</p>');
+html('#rules', T.rules.map(r => `<div class="check"><span class="tick">✓</span><div>${r}</div></div>`).join(''));
+html('#market-cards', T.market_cards.map(([h, p]) => `<div class="card"><h3>${h}</h3><p class="note">${p}</p></div>`).join(''));
+html('#assume', T.assume.map(([k, v]) => `<tr><td>${k}</td><td class="r">${v}</td></tr>`).join(''));
+html('#next', T.next.map(([h, t], i) => `<div class="step" style="margin:8px 0"><div class="n">${i+1}</div><div><b>${h}</b> ${t}</div></div>`).join(''));
+
+/* tabs */
+const TABS = [['overview','Overview'],['approach','How it works'],['proposals','Proposals'],['compliance','Compliance'],['market','Market'],['assumptions','Assumptions']];
+const tabs = $('#tabs');
+function openTab(id){
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 's-' + id));
+  tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === id));
+  try { localStorage.setItem('parcelopt-tab', id); } catch(e){}
+  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+}
+TABS.forEach(([id, label]) => { const b = document.createElement('button'); b.textContent = label; b.dataset.t = id; b.setAttribute('role','tab'); b.onclick = () => openTab(id); tabs.appendChild(b); });
+$('#theme').onclick = () => {
+  const r = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = (r.dataset.theme || (dark ? 'dark' : 'light')) === 'dark' ? 'light' : 'dark';
+};
+
+/* plans */
+const P = (d, fill, extra='') => d ? `<path d="${d}" fill="${fill}" ${extra}/>` : '';
+const etiquetas = () => S.labels.map(l => `<text x="${l.x}" y="${l.y}" font-size="${l.size}" fill="${l.color}" text-anchor="middle" pointer-events="none"${l.rot ? ` transform="rotate(${l.rot} ${l.x} ${l.y})"` : ''}>${l.text}</text>`).join('');
+function sitePlan(){
+  $('#siteplan').innerHTML = P(S.road,'var(--road)','opacity=".55"') + P(S.water,'var(--water)','opacity=".8"') +
+    P(S.parcel,'var(--farm)','stroke="var(--ink)" stroke-width=".35"') + P(S.road_inside,'var(--road)','opacity=".85"') +
+    P(S.buildings,'var(--muted)','opacity=".45"') + etiquetas() +
+    `<text x="${S.center[0]}" y="${S.center[1]}" font-size="${S.font}" fill="var(--ink)" text-anchor="middle">${T.site_label}</text>`;
+}
+const LAYERS = [['public_strip','var(--edge)','public edge path (2 m)'],['pond','var(--water)','pond'],['lane','var(--lane)','private lane'],
+  ['driveway','var(--drive)','driveway (2 cars)'],['roodkavel','var(--zone)','house and garden zone'],['annex','var(--wing)','ground-floor wing'],['core','var(--core)','two-storey core']];
+function planSVG(p){
+  let h = P(S.road,'var(--road)','opacity=".45"') + P(S.water,'var(--water)','opacity=".7"');
+  p.plots.forEach((l, i) => { h += `<path d="${l.d}" fill="var(--farm)" stroke="var(--ink)" stroke-width=".22" data-i="${i}" class="plot"/>`; });
+  LAYERS.forEach(([k, c]) => { if (p.layers[k]) h += `<path d="${p.layers[k]}" fill="${c}" pointer-events="none"/>`; });
+  p.plots.forEach((l, i) => { h += `<text x="${l.cx}" y="${l.cy}" font-size="${S.font * 0.7}" text-anchor="middle" fill="var(--muted)" pointer-events="none">${i+1}</text>`; });
+  h += `<path d="${S.parcel}" fill="none" stroke="var(--ink)" stroke-width=".4" pointer-events="none"/>` + etiquetas();
+  return h;
+}
+function legend(){
+  $('#legend').innerHTML = [['var(--farm)', T.plot_land]].concat(LAYERS.map(([k,c,t]) => [c,t]))
+    .map(([c,t]) => `<span><i style="background:${c};border:1px solid var(--line)"></i>${t}</span>`).join('');
+}
+
+/* overview */
+function overview(){
+  const ns = PR.map(p => p.n), mStd = PR.map(p => p.econ.standard.margin), mSer = PR.map(p => p.econ.series.margin);
+  const cards = PR.length ? [
+    [fmt.format(S.area) + ' m²', 'site area, one parcel'],
+    [Math.min(...ns) === Math.max(...ns) ? String(ns[0]) : Math.min(...ns) + '–' + Math.max(...ns), T.homes_label],
+    [eurM(Math.min(...mStd)) + '–' + eurM(Math.max(...mStd)), 'estimated margin, standard build'],
+    ['up to ' + eurM(Math.max(...mSer)), 'estimated margin, series / prefab build'],
+  ] : [[fmt.format(S.area) + ' m²', 'site area'], ['—', 'no layout meets all the rules']];
+  $('#ov-stats').innerHTML = cards.map(([v,l]) => `<div class="card stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+  const top = Math.max(1, ...mSer, ...mStd);
+  $('#bars').innerHTML = PR.map(p => `<div class="row" data-id="${p.id}"><div class="lbl">${p.title}</div>
+    <div class="track"><div class="b" style="width:${Math.max(0,100*p.econ.standard.margin/top)}%;background:var(--accent)"></div>
+    <div class="b b2" style="width:${Math.max(0,100*p.econ.series.margin/top)}%;background:var(--accent)"></div></div>
+    <div class="note" style="text-align:right">${eurM(p.econ.standard.margin)}</div></div>`).join('');
+  $('#bars').querySelectorAll('.row').forEach(r => {
+    const p = PR.find(x => x.id === r.dataset.id);
+    r.onclick = () => { select(r.dataset.id); openTab('proposals'); scrollTo({top:0}); };
+    r.onmousemove = e => showTip(e, `<b>${p.title}</b><br>Standard build: ${eurM(p.econ.standard.margin)}<br>Series / prefab: ${eurM(p.econ.series.margin)}`);
+    r.onmouseleave = hideTip;
+  });
+}
+
+/* approach */
+function approach(){
+  $('#steps').innerHTML = T.steps.map(([t,d],i) => `<div class="card step"><div class="n">${i+1}</div><div><h3>${t}</h3><p class="note" style="margin:0">${d}</p></div></div>`).join('');
+  $('#funnel').innerHTML = T.funnel.map(([v,t,w]) => `<div style="width:${w}%"><b>${v}</b> ${t}</div>`).join('');
+}
+
+/* proposals */
+function pills(){
+  $('#pills').innerHTML = PR.map(p => `<button class="pill" data-id="${p.id}" aria-pressed="${p.id===current}">${p.title}</button>`).join('');
+  $('#pills').querySelectorAll('.pill').forEach(b => b.onclick = () => select(b.dataset.id));
+}
+function select(id){
+  if (!id) return;
+  current = id;
+  const p = PR.find(x => x.id === id);
+  document.querySelectorAll('.pill').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+  $('#plan').innerHTML = planSVG(p);
+  $('#plan').querySelectorAll('.plot').forEach(el => {
+    const l = p.plots[+el.dataset.i];
+    el.onmousemove = e => { el.setAttribute('fill','var(--accent-soft)'); showTip(e, `<b>Plot ${+el.dataset.i+1}</b><br>${fmt.format(l.area)} m² plot<br>${l.living} m² home<br>Est. price ${eur(l.price)} <span class="note">(incl. VAT)</span>`); };
+    el.onmouseleave = () => { el.setAttribute('fill','var(--farm)'); hideTip(); };
+  });
+  html('#p-title', p.title); html('#p-sub', p.subtitle); html('#p-idea', p.idea);
+  html('#p-cond', p.badges.map(([t, warn]) => `<span class="badge${warn ? ' warn' : ''}">${t}</span>`).join(' '));
+  html('#p-home', p.home.map(([k, v]) => `<tr><td>${k}</td><td class="r">${v}</td></tr>`).join(''));
+  money(p); land(p);
+}
+function money(p){
+  const e = p.econ[cost];
+  html('#p-money', `
+    <tr><td>Homes × average price (incl. VAT)</td><td class="r">${p.n} × ${eur(p.price_avg)}</td></tr>
+    <tr><td>Price range across plots</td><td class="r">${eur(p.price_min)} – ${eur(p.price_max)}</td></tr>
+    <tr><td>Total sales (incl. VAT)</td><td class="r">${eurM(e.gross)}</td></tr>
+    <tr><td>Sales after VAT</td><td class="r">${eurM(e.net)}</td></tr>
+    <tr><td>Total development cost</td><td class="r">− ${eurM(e.cost)}</td></tr>
+    <tr><td><b>Estimated margin</b></td><td class="r"><b>${eurM(e.margin)}</b></td></tr>
+    <tr><td class="note">Range at ±${T.price_error} % sale prices</td><td class="r note">${eurM(e.margin - T.price_error/100*e.net)} – ${eurM(e.margin + T.price_error/100*e.net)}</td></tr>`);
+}
+function land(p){
+  const A = p.land_total;
+  html('#p-landbar', p.land.map(([t,v,c]) => `<div style="width:${100*v/A}%;background:${c}"></div>`).join(''));
+  html('#p-land', p.land.map(([t,v,c,rule]) => `<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${c};border:1px solid var(--line);margin-right:6px"></i>${t}</td>
+     <td class="r">${fmt.format(v)} m²</td><td class="r">${(100*v/A).toFixed(1)} %</td><td class="r note">${rule}</td></tr>`).join('') +
+     `<tr><td class="note" colspan="4">${p.land_note}</td></tr>`);
+}
+document.querySelectorAll('#costseg button').forEach(b => b.onclick = () => {
+  cost = b.dataset.c;
+  document.querySelectorAll('#costseg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (current) money(PR.find(x => x.id === current));
+});
+
+/* market */
+function scatter(){
+  const W = 760, H = 380, m = {l:58, r:16, t:16, b:44};
+  const x0 = 40, x1 = 280, y0 = 300000, y1 = 1350000;
+  const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  let h = '';
+  for (let v = 400000; v <= 1300000; v += 200000) h += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" font-size="11" fill="var(--muted)" text-anchor="end">${v >= 1e6 ? '€' + (v/1e6).toFixed(1) + 'M' : eur(v)}</text>`;
+  for (let v = 50; v <= 275; v += 25) h += `<text x="${X(v)}" y="${H-m.b+18}" font-size="11" fill="var(--muted)" text-anchor="middle">${v}</text>`;
+  h += `<text x="${(W+m.l)/2}" y="${H-6}" font-size="11.5" fill="var(--muted)" text-anchor="middle">living area (m²)</text>`;
+  DATA.comps.forEach(c => {
+    const r = 3 + Math.sqrt(Math.min(c.plot, 3000)) / 7;
+    h += `<circle cx="${X(c.living)}" cy="${Y(c.price)}" r="${r}" fill="${c.detached ? 'var(--accent)' : 'var(--muted)'}" fill-opacity=".45" stroke="${c.detached ? 'var(--accent)' : 'var(--muted)'}" class="pt" data-t="${c.detached?'Detached':'Terraced'} · ${c.living} m² · plot ${fmt.format(c.plot)} m² · asking ${eur(c.price)}"/>`;
+  });
+  PR.forEach(p => {
+    const cx = X(p.living), cy = Y(p.price_avg / T.transaction_factor);
+    h += `<rect x="${cx-5}" y="${cy-5}" width="10" height="10" transform="rotate(45 ${cx} ${cy})" fill="var(--wing)" class="pt" data-t="${p.title} · ${p.living} m² · avg plot ${fmt.format(p.plot_avg)} m² · est. asking ${eur(p.price_avg / T.transaction_factor)}"/>`;
+  });
+  $('#scatter').innerHTML = h;
+  $('#scatter').querySelectorAll('.pt').forEach(el => { el.onmousemove = e => showTip(e, el.dataset.t); el.onmouseleave = hideTip; });
+}
+
+sitePlan(); overview(); approach(); pills(); legend(); select(current); scatter();
+let start = 'overview'; try { start = localStorage.getItem('parcelopt-tab') || 'overview'; } catch(e){}
+if (location.hash.length > 1) start = location.hash.slice(1);
+openTab(TABS.some(t => t[0] === start) ? start : 'overview');
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+ "a": 10.673,
+ "b": 0.451,
+ "c": 0.079,
+ "d": 0.183,
+ "n": 34,
+ "R2": 0.898,
+ "typical_error": 0.112,
+ "semi_detached": 0.5,
+ "transaction_factor": 0.95,
+ "source": "comparables_2026-10-06.csv",
+ "data_date": "2026-10-06",
+ "formula": "ln(P_asking) = a + b ln(living) + c ln(plot) + d detached"
+}

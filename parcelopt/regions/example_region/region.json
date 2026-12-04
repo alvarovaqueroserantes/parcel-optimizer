@@ -1,0 +1,52 @@
+{
+ "region": "example_region",
+ "name": "Example District Example City (deel 1)",
+ "note": "Where the machine applies and how the plan zones restrict it. Used by the scout layer to extract and analyse every parcel of the region.",
+ "plan": {
+  "id": "NL.IMRO.0034.OP5alg01-vg01",
+  "title": "Chw bestemmingsplan Example District",
+  "gml_url": "https://www.ruimtelijkeplannen.nl/documents/NL.IMRO.0034.OP5alg01-vg01/NL.IMRO.0034.OP5alg01-vg01.gml",
+  "rules_url": "https://www.ruimtelijkeplannen.nl/documents/NL.IMRO.0034.OP5alg01-vg01/r_NL.IMRO.0034.OP5alg01-vg01.html",
+  "area_object": "Bestemmingsplangebied",
+  "development_zone": "overige zone - ontwikkelregels",
+  "development_zone_article": "13.1"
+ },
+ "zones": {
+  "overige zone - eemvallei - 1": {
+   "article": "13.3 a", "kavel_types": ["landschap"], "red_allowed": false,
+   "note": "Only landscape kavels, at least 150 m wide, without roodkavels"
+  },
+  "overige zone - eemvallei - 2": {
+   "article": "13.3 b", "kavel_types": ["landschap", "landbouw", "standaard"], "red_allowed": true,
+   "shares": {"landschap_min": 0.5, "landbouw_max": 0.25, "standaard_max": 0.25},
+   "note": "At least 50% landscape, at most 25% farming and 25% standard kavels over the zone"
+  },
+  "specifieke vorm van bos - 1": {
+   "article": "13.5 a-b", "kavel_types": ["landschap"], "red_allowed": false,
+   "note": "Only landscape kavels; no roodkavels except recreation facilities (13.5.1)"
+  },
+  "specifieke vorm van bos - 2": {
+   "article": "13.5 a", "kavel_types": ["landschap"], "red_allowed": true,
+   "note": "Only landscape kavels"
+  },
+  "specifieke vorm van recreatie - stadsweide": {
+   "article": "13.5 c-d", "kavel_types": ["landschap", "landbouw", "standaard"], "red_allowed": false,
+   "note": "No roodkavels unless part of a combined kavel without building here"
+  },
+  "openbaar vervoer": {
+   "article": "13.4", "kavel_types": ["landschap", "landbouw", "standaard"], "red_allowed": false,
+   "note": "Reserved for public transport: roodkavels not allowed"
+  },
+  "veiligheidszone - vervoer gevaarlijke stoffen": {
+   "article": "16.1, 13.26.2", "warning": "Safety zone for transport of dangerous goods: extra conditions for vulnerable uses"
+  },
+  "Leiding - Hoogspanningsverbinding": {
+   "article": "dubbelbestemming", "warning": "High-voltage line: no building inside the protection strip"
+  }
+ },
+ "zone_overlap_min": 0.2,
+ "machine_scope_m2": [1500, 6000],
+ "agencyq_layers": ["wegdeel", "ondersteunendwegdeel", "waterdeel"],
+ "agencyt_layers": {"buildings": "agencyt:pand", "dwellings": "agencyt:verblijfsobject"},
+ "tile_m": 1000
+}

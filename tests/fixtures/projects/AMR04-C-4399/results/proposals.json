@@ -1,0 +1,1067 @@
+[
+ {
+  "id": "p1",
+  "key": [
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [],
+   "detached",
+   "infra",
+   "counted"
+  ],
+  "xs": [
+   11.78106798088993,
+   23.56213596177986,
+   35.34320394266979
+  ],
+  "ys": [],
+  "frontage": {
+   "orientation": "SE",
+   "angle": -35.0,
+   "contact_m": 41.5
+  },
+  "farming_in_strip": 0.0,
+  "red_fraction": 0.7487,
+  "best_without_condition": false,
+  "standard": {
+   "ok": true,
+   "n": 4,
+   "pattern": {
+    "rows": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "lanes": [],
+    "typology": "detached",
+    "entrances": "infra",
+    "road_strip": "counted",
+    "mix": null
+   },
+   "xs": [
+    11.78106798088993,
+    23.56213596177986,
+    35.34320394266979
+   ],
+   "ys": [],
+   "A": 1931.63223800061,
+   "roodkavel": 361.5532641477642,
+   "roodkavel_housing": 361.5532641477642,
+   "roodkavel_home": 90.38831603694105,
+   "infra": 160.13989405750044,
+   "lanes_m2": 0,
+   "bays": 2,
+   "water": 107.72523147039848,
+   "pond": 74.74184432511062,
+   "green": 321.22976759032355,
+   "farming": 980.9840807346234,
+   "rest_type": "farming",
+   "gfa_home": 45.194158018470524,
+   "core": {
+    "width": 4.519415801847052,
+    "depth": 5.0,
+    "footprint": 22.597079009235262
+   },
+   "annex": 27.635910612929365,
+   "living": 62.73463565507779,
+   "types": {
+    "A": {
+     "n": 4,
+     "living": 62.73463565507779,
+     "gfa": 45.194158018470524,
+     "annex": 27.635910612929365,
+     "core": {
+      "width": 4.519415801847052,
+      "depth": 5.0,
+      "footprint": 22.597079009235262
+     }
+    }
+   },
+   "price": 518946.2089398762,
+   "gross": 2075784.8357595047,
+   "net": 1715524.6576524833,
+   "cost": 1306238.7315261466,
+   "margin": 409285.9261263367,
+   "checks": [
+    {
+     "rule": "R01",
+     "ok": true,
+     "detail": "roodkavel 362 <= 25% (483)"
+    },
+    {
+     "rule": "R03",
+     "ok": true,
+     "detail": "roodkavel + infra 522 <= 36% (695)"
+    },
+    {
+     "rule": "R02",
+     "ok": true,
+     "detail": "water 108 + green 321 >= 9% (174)"
+    },
+    {
+     "rule": "R01",
+     "ok": true,
+     "detail": "farming 981 >= 966"
+    },
+    {
+     "rule": "R31",
+     "ok": true,
+     "detail": "lanes of 0 m (<= 40 m)"
+    }
+   ],
+   "cost_lines": {
+    "Structure, envelope and finishes": 271165,
+    "Foundations and roof": 72311,
+    "Annexes": 243196,
+    "Kitchen, bathrooms and services": 164000,
+    "Utility connections": 48000,
+    "Internal lanes": 0,
+    "Driveways and parking": 22420,
+    "Farming and green": 19533,
+    "Pond": 7474,
+    "Drainage and site preparation": 27000,
+    "Site management": 52506,
+    "Contractor": 55656,
+    "Design": 65000,
+    "Surveys": 20000,
+    "Permits and quality": 30000,
+    "Legal split": 11000,
+    "Contingency": 98326,
+    "Finance": 64341,
+    "Sales": 34310
+   },
+   "lots": [
+    {
+     "k": 0,
+     "row": "single",
+     "area": 494.85705527497066,
+     "private": 494.85705527497066,
+     "width": 11.78106798088993,
+     "E": 55.46543365204364,
+     "X_max": 27.73271682602182,
+     "placement": "in_front",
+     "type": "A",
+     "living": 62.73463565507779,
+     "annex": 27.635910612929365,
+     "gfa": 45.194158018470524,
+     "private_outside_red": 381.9687392380296,
+     "price": 519953.17057665554
+    },
+    {
+     "k": 1,
+     "row": "single",
+     "area": 479.90642611221347,
+     "private": 479.90642611221347,
+     "width": 11.78106798088993,
+     "E": 55.27182122585873,
+     "X_max": 27.635910612929365,
+     "placement": "in_front",
+     "type": "A",
+     "living": 62.73463565507779,
+     "annex": 27.635910612929365,
+     "gfa": 45.194158018470524,
+     "private_outside_red": 367.01811007527243,
+     "price": 518694.56562736107
+    },
+    {
+     "k": 2,
+     "row": "single",
+     "area": 479.76976380519466,
+     "private": 479.76976380519466,
+     "width": 11.78106798088993,
+     "E": 55.27191024382481,
+     "X_max": 27.635955121912406,
+     "placement": "in_front",
+     "type": "A",
+     "living": 62.73463565507779,
+     "annex": 27.635910612929365,
+     "gfa": 45.194158018470524,
+     "private_outside_red": 366.8814477682536,
+     "price": 518682.8951685557
+    },
+    {
+     "k": 3,
+     "row": "single",
+     "area": 477.0989928082311,
+     "private": 477.0989928082311,
+     "width": 11.78106798088993,
+     "E": 55.27182122585873,
+     "X_max": 27.635910612929365,
+     "placement": "in_front",
+     "type": "A",
+     "living": 62.73463565507779,
+     "annex": 27.635910612929365,
+     "gfa": 45.194158018470524,
+     "private_outside_red": 364.2106767712901,
+     "price": 518454.2043869324
+    }
+   ],
+   "scenario": {
+    "price": "hedonic",
+    "build_factor": 1.0,
+    "red_fraction": 0.7487
+   }
+  },
+  "series": {
+   "ok": true,
+   "n": 4,
+   "pattern": {
+    "rows": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "lanes": [],
+    "typology": "detached",
+    "entrances": "infra",
+    "road_strip": "counted",
+    "mix": null
+   },
+   "xs": [
+    11.78106798088993,
+    23.56213596177986,
+    35.34320394266979
+   ],
+   "ys": [],
+   "A": 1931.63223800061,
+   "roodkavel": 361.5532641477642,
+   "roodkavel_housing": 361.5532641477642,
+   "roodkavel_home": 90.38831603694105,
+   "infra": 160.13989405750044,
+   "lanes_m2": 0,
+   "bays": 2,
+   "water": 107.72523147039848,
+   "pond": 74.74184432511062,
+   "green": 321.22976759032355,
+   "farming": 980.9840807346234,
+   "rest_type": "farming",
+   "gfa_home": 45.194158018470524,
+   "core": {
+    "width": 4.519415801847052,
+    "depth": 5.0,
+    "footprint": 22.597079009235262
+   },
+   "annex": 27.635910612929365,
+   "living": 62.73463565507779,
+   "types": {
+    "A": {
+     "n": 4,
+     "living": 62.73463565507779,
+     "gfa": 45.194158018470524,
+     "annex": 27.635910612929365,
+     "core": {
+      "width": 4.519415801847052,
+      "depth": 5.0,
+      "footprint": 22.597079009235262
+     }
+    }
+   },
+   "price": 518946.2089398762,
+   "gross": 2075784.8357595047,
+   "net": 1715524.6576524833,
+   "cost": 1112328.513039586,
+   "margin": 603196.1446128974,
+   "checks": [
+    {
+     "rule": "R01",
+     "ok": true,
+     "detail": "roodkavel 362 <= 25% (483)"
+    },
+    {
+     "rule": "R03",
+     "ok": true,
+     "detail": "roodkavel + infra 522 <= 36% (695)"
+    },
+    {
+     "rule": "R02",
+     "ok": true,
+     "detail": "water 108 + green 321 >= 9% (174)"
+    },
+    {
+     "rule": "R01",
+     "ok": true,
+     "detail": "farming 981 >= 966"
+    },
+    {
+     "rule": "R31",
+     "ok": true,
+     "detail": "lanes of 0 m (<= 40 m)"
+    }
+   ],
+   "cost_lines": {
+    "Structure, envelope and finishes": 216932,
+    "Foundations and roof": 57849,
+    "Annexes": 194557,
+    "Kitchen, bathrooms and services": 131200,
+    "Utility connections": 48000,
+    "Internal lanes": 0,
+    "Driveways and parking": 22420,
+    "Farming and green": 19533,
+    "Pond": 7474,
+    "Drainage and site preparation": 27000,
+    "Site management": 43498,
+    "Contractor": 46108,
+    "Design": 65000,
+    "Surveys": 20000,
+    "Permits and quality": 30000,
+    "Legal split": 11000,
+    "Contingency": 81457,
+    "Finance": 55991,
+    "Sales": 34310
+   },
+   "lots": [
+    {
+     "k": 0,
+     "row": "single",
+     "area": 494.85705527497066,
+     "private": 494.85705527497066,
+     "width": 11.78106798088993,
+     "E": 55.46543365204364,
+     "X_max": 27.73271682602182,
+     "placement": "in_front",
+     "type": "A",
+     "living": 62.73463565507779,
+     "annex": 27.635910612929365,
+     "gfa": 45.194158018470524,
+     "private_outside_red": 381.9687392380296,
+     "price": 519953.17057665554
+    },
+    {
+     "k": 1,
+     "row": "single",
+     "area": 479.90642611221347,
+     "private": 479.90642611221347,
+     "width": 11.78106798088993,
+     "E": 55.27182122585873,
+     "X_max": 27.635910612929365,
+     "placement": "in_front",
+     "type": "A",
+     "living": 62.73463565507779,
+     "annex": 27.635910612929365,
+     "gfa": 45.194158018470524,
+     "private_outside_red": 367.01811007527243,
+     "price": 518694.56562736107
+    },
+    {
+     "k": 2,
+     "row": "single",
+     "area": 479.76976380519466,
+     "private": 479.76976380519466,
+     "width": 11.78106798088993,
+     "E": 55.27191024382481,
+     "X_max": 27.635955121912406,
+     "placement": "in_front",
+     "type": "A",
+     "living": 62.73463565507779,
+     "annex": 27.635910612929365,
+     "gfa": 45.194158018470524,
+     "private_outside_red": 366.8814477682536,
+     "price": 518682.8951685557
+    },
+    {
+     "k": 3,
+     "row": "single",
+     "area": 477.0989928082311,
+     "private": 477.0989928082311,
+     "width": 11.78106798088993,
+     "E": 55.27182122585873,
+     "X_max": 27.635910612929365,
+     "placement": "in_front",
+     "type": "A",
+     "living": 62.73463565507779,
+     "annex": 27.635910612929365,
+     "gfa": 45.194158018470524,
+     "private_outside_red": 364.2106767712901,
+     "price": 518454.2043869324
+    }
+   ],
+   "scenario": {
+    "price": "hedonic",
+    "build_factor": 0.8,
+    "red_fraction": 0.7487
+   }
+  }
+ },
+ {
+  "id": "p2",
+  "key": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1
+   ],
+   "detached",
+   "infra",
+   "counted"
+  ],
+  "xs": [
+   17.708090641186573,
+   32.416181282373145
+  ],
+  "ys": [],
+  "frontage": {
+   "orientation": "SE",
+   "angle": -35.0,
+   "contact_m": 41.5
+  },
+  "farming_in_strip": 0.0,
+  "red_fraction": 0.8191,
+  "best_without_condition": false,
+  "standard": {
+   "ok": true,
+   "n": 3,
+   "pattern": {
+    "rows": [
+     1,
+     1,
+     1
+    ],
+    "lanes": [
+     1
+    ],
+    "typology": "detached",
+    "entrances": "infra",
+    "road_strip": "counted",
+    "mix": null
+   },
+   "xs": [
+    17.708090641186573,
+    32.416181282373145
+   ],
+   "ys": [],
+   "A": 1931.63223800061,
+   "roodkavel": 395.5499915365749,
+   "roodkavel_housing": 395.5499915365749,
+   "roodkavel_home": 131.8499971788583,
+   "infra": 117.87272069291596,
+   "lanes_m2": 11.482856922289963,
+   "bays": 1,
+   "water": 104.49869809628174,
+   "pond": 71.51531095099386,
+   "green": 322.19772760255853,
+   "farming": 991.5131000722789,
+   "rest_type": "farming",
+   "gfa_home": 65.92499858942915,
+   "core": {
+    "width": 5.071153737648396,
+    "depth": 6.5,
+    "footprint": 32.962499294714576
+   },
+   "annex": 42.90817207324767,
+   "living": 93.79544022547275,
+   "types": {
+    "A": {
+     "n": 3,
+     "living": 93.79544022547273,
+     "gfa": 65.92499858942915,
+     "annex": 42.90817207324767,
+     "core": {
+      "width": 5.071153737648396,
+      "depth": 6.5,
+      "footprint": 32.962499294714576
+     }
+    }
+   },
+   "price": 635941.8370525636,
+   "gross": 1907825.5111576905,
+   "net": 1576715.2984774304,
+   "cost": 1307547.9317744437,
+   "margin": 269167.36670298665,
+   "checks": [
+    {
+     "rule": "R01",
+     "ok": true,
+     "detail": "roodkavel 396 <= 25% (483)"
+    },
+    {
+     "rule": "R03",
+     "ok": true,
+     "detail": "roodkavel + infra 513 <= 36% (695)"
+    },
+    {
+     "rule": "R02",
+     "ok": true,
+     "detail": "water 104 + green 322 >= 9% (174)"
+    },
+    {
+     "rule": "R01",
+     "ok": true,
+     "detail": "farming 992 >= 966"
+    },
+    {
+     "rule": "R31",
+     "ok": true,
+     "detail": "lanes of 8 m (<= 40 m)"
+    }
+   ],
+   "cost_lines": {
+    "Structure, envelope and finishes": 296662,
+    "Foundations and roof": 79110,
+    "Annexes": 283194,
+    "Kitchen, bathrooms and services": 123000,
+    "Utility connections": 36000,
+    "Internal lanes": 2871,
+    "Driveways and parking": 14895,
+    "Farming and green": 19706,
+    "Pond": 7152,
+    "Drainage and site preparation": 27000,
+    "Site management": 53375,
+    "Contractor": 56578,
+    "Design": 60000,
+    "Surveys": 20000,
+    "Permits and quality": 22500,
+    "Legal split": 9500,
+    "Contingency": 99954,
+    "Finance": 64517,
+    "Sales": 31534
+   },
+   "lots": [
+    {
+     "k": 0,
+     "row": "single",
+     "area": 730.5661394569726,
+     "private": 730.5661394569726,
+     "width": 17.708090641186573,
+     "E": 86.01078435480552,
+     "X_max": 43.00539217740276,
+     "placement": "in_front",
+     "type": "A",
+     "living": 93.79544022547273,
+     "annex": 42.90817207324767,
+     "gfa": 65.92499858942915,
+     "private_outside_red": 576.2161422781143,
+     "price": 642846.9132763075
+    },
+    {
+     "k": 1,
+     "row": "single",
+     "area": 593.297545383421,
+     "private": 593.297545383421,
+     "width": 14.708090641186573,
+     "E": 85.81634414649534,
+     "X_max": 42.90817207324767,
+     "placement": "in_front",
+     "type": "A",
+     "living": 93.79544022547273,
+     "annex": 42.90817207324767,
+     "gfa": 65.92499858942915,
+     "private_outside_red": 444.5867928278297,
+     "price": 632363.7858966772
+    },
+    {
+     "k": 2,
+     "row": "single",
+     "area": 596.2856962379262,
+     "private": 596.2856962379262,
+     "width": 14.708090641186573,
+     "E": 85.81634414649534,
+     "X_max": 42.90817207324767,
+     "placement": "in_front",
+     "type": "A",
+     "living": 93.79544022547273,
+     "annex": 42.90817207324767,
+     "gfa": 65.92499858942915,
+     "private_outside_red": 441.93569905906793,
+     "price": 632614.8119847056
+    }
+   ],
+   "scenario": {
+    "price": "hedonic",
+    "build_factor": 1.0,
+    "red_fraction": 0.8191
+   }
+  },
+  "series": {
+   "ok": true,
+   "n": 3,
+   "pattern": {
+    "rows": [
+     1,
+     1,
+     1
+    ],
+    "lanes": [
+     1
+    ],
+    "typology": "detached",
+    "entrances": "infra",
+    "road_strip": "counted",
+    "mix": null
+   },
+   "xs": [
+    17.708090641186573,
+    32.416181282373145
+   ],
+   "ys": [],
+   "A": 1931.63223800061,
+   "roodkavel": 395.5499915365749,
+   "roodkavel_housing": 395.5499915365749,
+   "roodkavel_home": 131.8499971788583,
+   "infra": 117.87272069291596,
+   "lanes_m2": 11.482856922289963,
+   "bays": 1,
+   "water": 104.49869809628174,
+   "pond": 71.51531095099386,
+   "green": 322.19772760255853,
+   "farming": 991.5131000722789,
+   "rest_type": "farming",
+   "gfa_home": 65.92499858942915,
+   "core": {
+    "width": 5.071153737648396,
+    "depth": 6.5,
+    "footprint": 32.962499294714576
+   },
+   "annex": 42.90817207324767,
+   "living": 93.79544022547275,
+   "types": {
+    "A": {
+     "n": 3,
+     "living": 93.79544022547273,
+     "gfa": 65.92499858942915,
+     "annex": 42.90817207324767,
+     "core": {
+      "width": 5.071153737648396,
+      "depth": 6.5,
+      "footprint": 32.962499294714576
+     }
+    }
+   },
+   "price": 635941.8370525636,
+   "gross": 1907825.5111576905,
+   "net": 1576715.2984774304,
+   "cost": 1105553.7735592818,
+   "margin": 471161.5249181485,
+   "checks": [
+    {
+     "rule": "R01",
+     "ok": true,
+     "detail": "roodkavel 396 <= 25% (483)"
+    },
+    {
+     "rule": "R03",
+     "ok": true,
+     "detail": "roodkavel + infra 513 <= 36% (695)"
+    },
+    {
+     "rule": "R02",
+     "ok": true,
+     "detail": "water 104 + green 322 >= 9% (174)"
+    },
+    {
+     "rule": "R01",
+     "ok": true,
+     "detail": "farming 992 >= 966"
+    },
+    {
+     "rule": "R31",
+     "ok": true,
+     "detail": "lanes of 8 m (<= 40 m)"
+    }
+   ],
+   "cost_lines": {
+    "Structure, envelope and finishes": 237330,
+    "Foundations and roof": 63288,
+    "Annexes": 226555,
+    "Kitchen, bathrooms and services": 98400,
+    "Utility connections": 36000,
+    "Internal lanes": 2871,
+    "Driveways and parking": 14895,
+    "Farming and green": 19706,
+    "Pond": 7152,
+    "Drainage and site preparation": 27000,
+    "Site management": 43992,
+    "Contractor": 46631,
+    "Design": 60000,
+    "Surveys": 20000,
+    "Permits and quality": 22500,
+    "Legal split": 9500,
+    "Contingency": 82382,
+    "Finance": 55819,
+    "Sales": 31534
+   },
+   "lots": [
+    {
+     "k": 0,
+     "row": "single",
+     "area": 730.5661394569726,
+     "private": 730.5661394569726,
+     "width": 17.708090641186573,
+     "E": 86.01078435480552,
+     "X_max": 43.00539217740276,
+     "placement": "in_front",
+     "type": "A",
+     "living": 93.79544022547273,
+     "annex": 42.90817207324767,
+     "gfa": 65.92499858942915,
+     "private_outside_red": 576.2161422781143,
+     "price": 642846.9132763075
+    },
+    {
+     "k": 1,
+     "row": "single",
+     "area": 593.297545383421,
+     "private": 593.297545383421,
+     "width": 14.708090641186573,
+     "E": 85.81634414649534,
+     "X_max": 42.90817207324767,
+     "placement": "in_front",
+     "type": "A",
+     "living": 93.79544022547273,
+     "annex": 42.90817207324767,
+     "gfa": 65.92499858942915,
+     "private_outside_red": 444.5867928278297,
+     "price": 632363.7858966772
+    },
+    {
+     "k": 2,
+     "row": "single",
+     "area": 596.2856962379262,
+     "private": 596.2856962379262,
+     "width": 14.708090641186573,
+     "E": 85.81634414649534,
+     "X_max": 42.90817207324767,
+     "placement": "in_front",
+     "type": "A",
+     "living": 93.79544022547273,
+     "annex": 42.90817207324767,
+     "gfa": 65.92499858942915,
+     "private_outside_red": 441.93569905906793,
+     "price": 632614.8119847056
+    }
+   ],
+   "scenario": {
+    "price": "hedonic",
+    "build_factor": 0.8,
+    "red_fraction": 0.8191
+   }
+  }
+ },
+ {
+  "id": "p3",
+  "key": [
+   [
+    1,
+    1
+   ],
+   [
+    2
+   ],
+   "detached",
+   "infra",
+   "counted"
+  ],
+  "xs": [
+   23.56213596177986
+  ],
+  "ys": [],
+  "frontage": {
+   "orientation": "SE",
+   "angle": -35.0,
+   "contact_m": 41.5
+  },
+  "farming_in_strip": 0.0,
+  "red_fraction": 0.896,
+  "best_without_condition": false,
+  "standard": {
+   "ok": true,
+   "n": 2,
+   "pattern": {
+    "rows": [
+     1,
+     1
+    ],
+    "lanes": [
+     2
+    ],
+    "typology": "detached",
+    "entrances": "infra",
+    "road_strip": "counted",
+    "mix": null
+   },
+   "xs": [
+    23.56213596177986
+   ],
+   "ys": [],
+   "A": 1931.63223800061,
+   "roodkavel": 432.6856213121366,
+   "roodkavel_housing": 432.6856213121366,
+   "roodkavel_home": 216.3428106560683,
+   "infra": 101.0771304874702,
+   "lanes_m2": 11.077843471162321,
+   "bays": 1,
+   "water": 100.93050642632224,
+   "pond": 67.94711928103438,
+   "green": 323.2681851035464,
+   "farming": 973.6707946711347,
+   "rest_type": "farming",
+   "gfa_home": 108.17140532803415,
+   "core": {
+    "width": 6.760712833002135,
+    "depth": 8.0,
+    "footprint": 54.08570266401708
+   },
+   "annex": 59.49927903180982,
+   "living": 144.30506007682166,
+   "types": {
+    "A": {
+     "n": 2,
+     "living": 144.30506007682166,
+     "gfa": 108.17140532803415,
+     "annex": 59.49927903180982,
+     "core": {
+      "width": 6.760712833002135,
+      "depth": 8.0,
+      "footprint": 54.08570266401708
+     }
+    }
+   },
+   "price": 797748.9130582892,
+   "gross": 1595497.8261165784,
+   "net": 1318593.244724445,
+   "cost": 1233350.8708875806,
+   "margin": 85242.37383686448,
+   "checks": [
+    {
+     "rule": "R01",
+     "ok": true,
+     "detail": "roodkavel 433 <= 25% (483)"
+    },
+    {
+     "rule": "R03",
+     "ok": true,
+     "detail": "roodkavel + infra 534 <= 36% (695)"
+    },
+    {
+     "rule": "R02",
+     "ok": true,
+     "detail": "water 101 + green 323 >= 9% (174)"
+    },
+    {
+     "rule": "R01",
+     "ok": true,
+     "detail": "farming 974 >= 966"
+    },
+    {
+     "rule": "R31",
+     "ok": true,
+     "detail": "lanes of 8 m (<= 40 m)"
+    }
+   ],
+   "cost_lines": {
+    "Structure, envelope and finishes": 324514,
+    "Foundations and roof": 86537,
+    "Annexes": 261797,
+    "Kitchen, bathrooms and services": 82000,
+    "Utility connections": 24000,
+    "Internal lanes": 2769,
+    "Driveways and parking": 12600,
+    "Farming and green": 19454,
+    "Pond": 6795,
+    "Drainage and site preparation": 27000,
+    "Site management": 50848,
+    "Contractor": 53899,
+    "Design": 55000,
+    "Surveys": 20000,
+    "Permits and quality": 15000,
+    "Legal split": 8000,
+    "Contingency": 95221,
+    "Finance": 61545,
+    "Sales": 26372
+   },
+   "lots": [
+    {
+     "k": 0,
+     "row": "single",
+     "area": 974.7634813871841,
+     "private": 974.7634813871841,
+     "width": 23.56213596177986,
+     "E": 147.4963951590491,
+     "X_max": 59.49927903180982,
+     "placement": "beside",
+     "type": "A",
+     "living": 144.30506007682166,
+     "annex": 59.49927903180982,
+     "gfa": 108.17140532803415,
+     "private_outside_red": 735.9206707311158,
+     "price": 798699.7070687631
+    },
+    {
+     "k": 1,
+     "row": "single",
+     "area": 945.7909131422634,
+     "private": 945.7909131422634,
+     "width": 23.56213596177986,
+     "E": 147.49639515904914,
+     "X_max": 59.49927903180983,
+     "placement": "beside",
+     "type": "A",
+     "living": 144.30506007682166,
+     "annex": 59.49927903180982,
+     "gfa": 108.17140532803415,
+     "private_outside_red": 706.9481024861951,
+     "price": 796798.1190478153
+    }
+   ],
+   "scenario": {
+    "price": "hedonic",
+    "build_factor": 1.0,
+    "red_fraction": 0.896
+   }
+  },
+  "series": {
+   "ok": true,
+   "n": 2,
+   "pattern": {
+    "rows": [
+     1,
+     1
+    ],
+    "lanes": [
+     2
+    ],
+    "typology": "detached",
+    "entrances": "infra",
+    "road_strip": "counted",
+    "mix": null
+   },
+   "xs": [
+    23.56213596177986
+   ],
+   "ys": [],
+   "A": 1931.63223800061,
+   "roodkavel": 432.6856213121366,
+   "roodkavel_housing": 432.6856213121366,
+   "roodkavel_home": 216.3428106560683,
+   "infra": 101.0771304874702,
+   "lanes_m2": 11.077843471162321,
+   "bays": 1,
+   "water": 100.93050642632224,
+   "pond": 67.94711928103438,
+   "green": 323.2681851035464,
+   "farming": 973.6707946711347,
+   "rest_type": "farming",
+   "gfa_home": 108.17140532803415,
+   "core": {
+    "width": 6.760712833002135,
+    "depth": 8.0,
+    "footprint": 54.08570266401708
+   },
+   "annex": 59.49927903180982,
+   "living": 144.30506007682166,
+   "types": {
+    "A": {
+     "n": 2,
+     "living": 144.30506007682166,
+     "gfa": 108.17140532803415,
+     "annex": 59.49927903180982,
+     "core": {
+      "width": 6.760712833002135,
+      "depth": 8.0,
+      "footprint": 54.08570266401708
+     }
+    }
+   },
+   "price": 797748.9130582892,
+   "gross": 1595497.8261165784,
+   "net": 1318593.244724445,
+   "cost": 1038361.7832713224,
+   "margin": 280231.46145312267,
+   "checks": [
+    {
+     "rule": "R01",
+     "ok": true,
+     "detail": "roodkavel 433 <= 25% (483)"
+    },
+    {
+     "rule": "R03",
+     "ok": true,
+     "detail": "roodkavel + infra 534 <= 36% (695)"
+    },
+    {
+     "rule": "R02",
+     "ok": true,
+     "detail": "water 101 + green 323 >= 9% (174)"
+    },
+    {
+     "rule": "R01",
+     "ok": true,
+     "detail": "farming 974 >= 966"
+    },
+    {
+     "rule": "R31",
+     "ok": true,
+     "detail": "lanes of 8 m (<= 40 m)"
+    }
+   ],
+   "cost_lines": {
+    "Structure, envelope and finishes": 259611,
+    "Foundations and roof": 69230,
+    "Annexes": 209437,
+    "Kitchen, bathrooms and services": 65600,
+    "Utility connections": 24000,
+    "Internal lanes": 2769,
+    "Driveways and parking": 12600,
+    "Farming and green": 19454,
+    "Pond": 6795,
+    "Drainage and site preparation": 27000,
+    "Site management": 41790,
+    "Contractor": 44297,
+    "Design": 55000,
+    "Surveys": 20000,
+    "Permits and quality": 15000,
+    "Legal split": 8000,
+    "Contingency": 78258,
+    "Finance": 53148,
+    "Sales": 26372
+   },
+   "lots": [
+    {
+     "k": 0,
+     "row": "single",
+     "area": 974.7634813871841,
+     "private": 974.7634813871841,
+     "width": 23.56213596177986,
+     "E": 147.4963951590491,
+     "X_max": 59.49927903180982,
+     "placement": "beside",
+     "type": "A",
+     "living": 144.30506007682166,
+     "annex": 59.49927903180982,
+     "gfa": 108.17140532803415,
+     "private_outside_red": 735.9206707311158,
+     "price": 798699.7070687631
+    },
+    {
+     "k": 1,
+     "row": "single",
+     "area": 945.7909131422634,
+     "private": 945.7909131422634,
+     "width": 23.56213596177986,
+     "E": 147.49639515904914,
+     "X_max": 59.49927903180983,
+     "placement": "beside",
+     "type": "A",
+     "living": 144.30506007682166,
+     "annex": 59.49927903180982,
+     "gfa": 108.17140532803415,
+     "private_outside_red": 706.9481024861951,
+     "price": 796798.1190478153
+    }
+   ],
+   "scenario": {
+    "price": "hedonic",
+    "build_factor": 0.8,
+    "red_fraction": 0.896
+   }
+  }
+ }
+]

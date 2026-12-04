@@ -1,0 +1,38 @@
+{
+ "id": "AMR04-C-4399",
+ "reference": "Example City C 4399",
+ "cadastral_area": 1935.0,
+ "geometric_area": 1931.63,
+ "street_frontages": [
+  {
+   "bearing": 144.8,
+   "contact_m": 41.5,
+   "length_m": 45.5,
+   "angle": -35.0,
+   "midpoint_rd": [
+    149959.128,
+    485348.902
+   ],
+   "orientation": "SE",
+   "street": "Titus Brandsmalaan"
+  }
+ ],
+ "water_frontages": [
+  {
+   "bearing": 324.8,
+   "contact_m": 47.0,
+   "length_m": 47.0,
+   "angle": 145.0,
+   "midpoint_rd": [
+    149930.997,
+    485378.89749999996
+   ],
+   "orientation": "NW"
+  }
+ ],
+ "road_inside_m2": 0.0,
+ "water_inside_m2": 33.0,
+ "buildings_inside_m2": 186.0,
+ "neighbours": 7,
+ "warnings": []
+}

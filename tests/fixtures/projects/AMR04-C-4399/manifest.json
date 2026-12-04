@@ -1,0 +1,36 @@
+{
+ "reference": "Example City C 4399",
+ "id": "AMR04-C-4399",
+ "date": "2026-10-07 08:48:55",
+ "parcelopt": "0.2.0",
+ "commit": "61f96b6",
+ "region": "example_region",
+ "profile_version": "2026-10-06",
+ "price_model": {
+  "source": "comparables_2026-10-06.csv",
+  "date": "2026-10-06",
+  "R2": 0.898
+ },
+ "market_warning": null,
+ "command": "optimise",
+ "parameters": {
+  "parcel": "Example City C 4399",
+  "kavel_type": "standaard",
+  "zone": "D",
+  "n": "1-5",
+  "homes": "equal",
+  "frontage": "auto",
+  "interpretation": "strict",
+  "bopa_landbouw": false,
+  "costs": null,
+  "workers": 18,
+  "quick": false
+ },
+ "frontages": [
+  "SE"
+ ],
+ "patterns": 508,
+ "evaluated": 40,
+ "proposals": 3,
+ "seconds": 45
+}

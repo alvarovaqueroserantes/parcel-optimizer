@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141613" media="(prefers-color-scheme: dark)">
+<title>parcelopt scout</title>
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+:root{color-scheme:light;
+  --bg:#fafaf7; --surface:#ffffff; --ink:#1d1f1c; --muted:#6b6f68; --line:#e4e4dd; --accent:#2f6b4f; --accent-soft:#e6f0ea;
+  --warn:#9a6a12; --warn-soft:#f7efdc; --bad:#a23b2c; --bad-soft:#f6e3df; --sel:#d0582c;
+  --zone:#e9b8a8; --core:#9b3d2e; --wing:#d0705a; --drive:#9a9a94; --lane:#5f5f5a; --water:#7fb3e0;
+  --edge:#b9d39a; --farm:#eef3e2; --road:#77786f; --plan-bg:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{ color-scheme:dark; --bg:#141613; --surface:#1d201c; --ink:#e8e9e4; --muted:#9a9e96; --line:#30342e; --accent:#7fc4a0; --accent-soft:#22352b;
+         --warn:#e0b45e; --warn-soft:#3a3120; --bad:#e58a7a; --bad-soft:#3d2622; --sel:#ff8a57;
+         --farm:#2a3324; --edge:#5d7a45; --road:#55574f; --plan-bg:#1d201c; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{display:flex;flex-direction:column}
+header{display:flex;flex:none;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+header h1{font-size:16px;margin:0;font-weight:650;letter-spacing:.2px}
+header .muted{color:var(--muted);font-size:12.5px}
+header .grow{flex:1}
+select,input,textarea,button{font:inherit;color:inherit}
+select,input,textarea{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:5px 8px}
+button{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:5px 11px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover:not(:disabled){background:var(--ink);color:var(--surface)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+main{display:grid;grid-template-columns:460px minmax(0,1fr);flex:1;min-height:0}
+main.dashboard-mode{grid-template-columns:minmax(0,1fr)}
+main.dashboard-mode aside{border-right:0}
+main.dashboard-mode .wrap{display:none}
+aside{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--surface)}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto;flex:none}
+.tabs button{border:0;border-radius:0;background:none;padding:9px 14px;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.pane{display:none;flex:1;overflow:auto;min-height:0}
+.pane.on{display:block}
+.filters{padding:10px 12px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:13px}
+.filters label{display:flex;align-items:center;gap:6px}
+.filters .row{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+.count{padding:6px 12px;color:var(--muted);font-size:12.5px;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--surface)}
+tr.item{cursor:pointer}
+tr.item:hover{background:var(--accent-soft)}
+tr.item.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.r{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.detail{padding:14px}
+.detail h2{margin:0 0 4px;font-size:18px}
+.detail h3{margin:16px 0 6px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:13px}
+.kv div{min-width:0;overflow-wrap:anywhere}
+.kv div:nth-child(odd){color:var(--muted)}
+.explain{background:var(--accent-soft);border-radius:8px;padding:8px 10px;font-size:13px}
+.plan-pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pill{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;cursor:pointer}
+.pill[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.plan-box{background:var(--plan-bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+.plan-box svg{display:block;width:100%;height:auto}
+.plan-legend{margin-top:6px;line-height:1.9}
+.plan-legend span{display:inline-block;margin-right:10px;font-size:12px;color:var(--muted)}
+.plan-legend i{display:inline-block;width:11px;height:11px;border-radius:2px;border:1px solid var(--line);vertical-align:-1px;margin-right:4px}
+.history-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.history-note{font-size:12px;color:var(--warn);background:var(--warn-soft);padding:8px;border-radius:7px;margin:8px 0}
+.history-version{display:block;width:100%;text-align:left;background:var(--surface);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 0;font-size:12.5px}
+.history-version:hover{color:var(--accent)}
+.history-timeline{margin:10px 0;border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:245px}
+.history-timeline button{border:0;background:transparent;padding:0;color:var(--accent);text-decoration:underline}
+.parcel-open,.job-open{border:0;background:none;padding:0;color:var(--ink);font:inherit;text-align:left}
+.parcel-open:hover,.job-open:hover{color:var(--accent);text-decoration:underline}
+.guide{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;font-size:12.5px;color:var(--muted);margin:10px 0}
+.guide summary{color:var(--ink);cursor:pointer;font-weight:600}
+.guide p{margin:7px 0 2px}
+.next-step{border-left:3px solid var(--accent);background:var(--accent-soft);padding:9px 11px;border-radius:5px;font-size:13px;margin:12px 0}
+.insights{max-width:1280px;margin:0 auto;padding:26px 30px 56px}
+.insights h2{font-size:27px;line-height:1.2;margin:0 0 7px;letter-spacing:-.02em}
+.insights h3{font-size:17px;margin:0 0 6px}
+.insights .lead{font-size:14px;color:var(--muted);max-width:850px;margin:0 0 20px}
+.insight-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0 18px}
+.insight-controls label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.insight-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.insight-stat,.insight-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.insight-stat .value{font-size:26px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.insight-stat .label{font-size:12px;color:var(--muted);margin-top:4px}
+.insight-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.insight-card p{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+.insight-card svg{display:block;width:100%;height:auto}
+.insight-card svg .domain,.insight-card svg .tick line{stroke:var(--line)}
+.insight-card svg .tick text{fill:var(--muted);font-size:11px}
+.insight-card svg text{font-family:inherit}
+.insight-note{background:var(--warn-soft);border-left:3px solid var(--warn);padding:11px 14px;border-radius:5px;color:var(--ink);font-size:13px;line-height:1.55}
+.insight-list{margin:6px 0;padding-left:18px;color:var(--ink);font-size:13px;line-height:1.6}
+.insight-table-wrap{overflow:auto;max-height:440px;border:1px solid var(--line);border-radius:8px}
+.insight-table-wrap td{font-size:12.5px}
+.insight-table-wrap tr[data-id]:hover{background:var(--accent-soft)}
+.insight-table-wrap th{z-index:1}
+.case-open{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;font-weight:650}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:8px;left:8px;background:var(--surface);color:var(--ink);padding:8px 12px;border:2px solid var(--accent);border-radius:6px;z-index:20;transform:translateY(-150%)}
+.skip-link:focus{transform:translateY(0)}
+form .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+form label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
+form .full{grid-column:1/-1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.history div{font-size:12.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+pre.log{white-space:pre-wrap;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;max-height:340px;overflow:auto}
+#map{height:100%}
+.legend{position:absolute;right:12px;bottom:24px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;z-index:2}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+.mapbar{position:absolute;left:12px;top:12px;z-index:2;display:flex;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12.5px;align-items:center}
+.mapbar[hidden],.legend[hidden]{display:none}
+.wrap{position:relative;height:100%}
+.empty{padding:20px;color:var(--muted)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;z-index:9}
+@media (max-width:900px){ main{grid-template-columns:1fr;grid-template-rows:55% 45%} aside{order:2} main.dashboard-mode{grid-template-rows:1fr} .insight-grid{grid-template-columns:repeat(2,1fr)} .insight-two{grid-template-columns:1fr} .insights{padding:20px 14px} }
+@media (max-width:560px){.insight-grid{grid-template-columns:1fr 1fr}.insight-stat .value{font-size:21px} header{flex-wrap:wrap;gap:7px}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <h1>parcelopt · scout</h1>
+  <span class="muted" id="region"></span>
+  <label class="muted" id="snapshot-control">data snapshot <select id="snapshot"></select></label>
+  <span class="muted" id="archive-context" hidden>Historical AGENCYP archive · independent of shortlist snapshot</span>
+  <span class="grow"></span>
+  <span class="muted" id="jobstate"></span>
+  <button id="btn-extract" title="New dated snapshot of the region">New extraction</button>
+  <button id="btn-analyse" title="Recompute the parameters of the selected snapshot">Analyse</button>
+</header>
+<main id="main">
+  <aside>
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button data-t="list" role="tab" aria-selected="true">Shortlist</button>
+      <button data-t="parcel" role="tab" aria-selected="false">Parcel</button>
+      <button data-t="history" role="tab" aria-selected="false">Evolution</button>
+      <button data-t="insights" role="tab" aria-selected="false">Insights</button>
+      <button data-t="jobs" role="tab" aria-selected="false">Jobs</button>
+    </div>
+    <section class="pane on" id="p-list">
+      <div class="filters">
+        <label><input type="checkbox" id="f-scope" checked> machine size scope</label>
+        <label><input type="checkbox" id="f-access"> access found</label>
+        <label><input type="checkbox" id="f-rejected" checked> hide rejected</label>
+        <label><input type="checkbox" id="f-construction"> hide construction</label>
+        <div class="row"><label for="f-uplift">min new homes</label> <input type="number" id="f-uplift" min="0" style="width:64px">
+          <label for="f-order">order</label> <select id="f-order">
+            <option value="-margin_uplift,-homes_uplift,friction_count">margin of new homes</option>
+            <option value="-homes_uplift,-margin_uplift,friction_count">new homes</option>
+            <option value="-machine_margin,-margin_uplift">machine result first</option>
+            <option value="friction_count,-margin_uplift">least friction</option>
+            <option value="-area">largest</option>
+            <option value="-parcel_age_years,-margin_uplift">oldest parcels</option>
+          </select></div>
+        <div class="row"><label for="f-search" class="visually-hidden">Find a parcel</label><input id="f-search" placeholder="Find a parcel, e.g. C4399…" autocomplete="off" style="flex:1"></div>
+      </div>
+      <details class="guide" style="margin:10px 12px"><summary>How to use this shortlist</summary><p>The potential figures are an upper bound, not an approved scheme. Select a parcel, check access and rules, run a quick machine study, then record a decision. Use <b>Insights</b> for patterns in historical land division.</p></details>
+      <div class="count" id="count"></div>
+      <table><thead><tr><th>#</th><th>parcel</th><th class="r">homes</th><th class="r">new</th><th class="r">margin new</th><th></th></tr></thead>
+        <tbody id="rows"></tbody></table>
+    </section>
+    <section class="pane" id="p-parcel"><div class="empty">Select a parcel in the list or on the map.</div></section>
+    <section class="pane" id="p-history"><div class="detail">
+      <h2>Parcel evolution</h2>
+      <p class="muted">Recorded cadastral polygons within today's Example District plan boundary. Select a date, click a parcel on the map, then click a version to see its outline.</p>
+      <details class="guide"><summary>How to use and interpret this view</summary><p>Select a year below to see the recorded polygons on that date. The archive contains no recorded expiries before 2023: blank change lists for earlier years are a data gap, not evidence that no divisions occurred. To compare patterns across recorded splits, open <b>Insights</b>.</p></details>
+      <div class="history-controls"><label>date <input type="date" id="history-date"></label>
+        <button id="btn-history-import" title="Import historical AGENCYP polygon versions for the entire plan area">Import history</button>
+        <button id="btn-history-export" title="Save this date's observed polygons and shape profiles to the data store in RD coordinates">Export date (GeoJSON)</button></div>
+      <div id="history-info" class="empty">Loading archive status…</div><div id="history-detail"></div>
+      <h3>Observed coverage by year</h3><div id="history-timeline" class="history-timeline"></div>
+      <h3>Changes by year</h3><div class="history-controls"><label>year <select id="history-year"></select></label></div>
+      <div id="history-events" class="muted">Import the archive to see geometric changes.</div>
+    </div></section>
+    <section class="pane" id="p-insights" aria-label="Cadastral division analysis"><div class="insights">
+      <div class="muted" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase">Example District · land registry study</div>
+      <h2>How the land has been divided</h2>
+      <p class="lead">An exploratory view of recorded cadastral geometry. Compare complete calendar years, see what sizes and shapes the registered splits produced, then open an individual parcel on the map to inspect the evidence.</p>
+      <div id="insight-status" class="insight-note" role="status">Loading analysis…</div>
+      <div class="insight-controls">
+        <label>From year<select id="insight-from"></select></label><label>To year<select id="insight-to"></select></label>
+        <label>Parent area<select id="insight-min-area"><option value="0">All sizes</option><option value="600">≥ 600 m²</option><option value="1200">≥ 1,200 m²</option><option value="3000">≥ 3,000 m²</option></select></label>
+        <button id="insight-refresh">Update study</button>
+      </div>
+      <div id="insight-stats" class="insight-grid" aria-live="polite"></div>
+      <div id="insight-narrative" class="insight-card"></div>
+      <div class="insight-two">
+        <div class="insight-card"><h3>Recorded split events by year</h3><p>Unfiltered event counts, not a rate per all parcels. Pale years have incomplete history; 2026 is year-to-date. Click a bar to focus on that year.</p><div id="insight-annual"></div><div id="insight-annual-table"></div></div>
+        <div class="insight-card"><h3>Area of resulting parcels</h3><p>Distinct significant child parcels in the selected cohort, m²; not dwelling counts or approved building areas.</p><div id="insight-areas"></div><div id="insight-areas-table"></div></div>
+      </div>
+      <div class="insight-two">
+        <div class="insight-card"><h3>How evenly was the land divided?</h3><p>Balance score 0–1 from intersection-area shares: 1 means equally sized parts. The score is descriptive, not a planning rule.</p><div id="insight-balance"></div><div id="insight-balance-table"></div></div>
+        <div class="insight-card"><h3>Shape before and after</h3><p>Each point is one split. Compactness 4πA/P²: higher is more compact. The diagonal means unchanged average shape. Click a point to inspect its parcel.</p><div id="insight-shapes"></div></div>
+      </div>
+      <div class="insight-two">
+        <div class="insight-card"><h3>Where were splits recorded?</h3><p>Locations of selected parent parcels within today's plan boundary. Dot size represents the number of significant child parcels. Click a dot to inspect that family.</p><div id="insight-spatial"></div></div>
+        <div class="insight-card"><h3>From pattern to evidence</h3><ol class="insight-list">
+          <li>Choose full calendar years and a minimum parent size; read the caveats above the figures.</li>
+          <li>Look for differences in child area, balance and shape. Open an outlier from a chart, map or table.</li>
+          <li>In Evolution, inspect the exact registry timestamps and polygons. Consult the municipality's decision separately before treating any layout as approved.</li>
+        </ol><p>There is no denominator for reliable regional approval rates in this archive. Before 2023, absent predecessor parcels make even raw counts incomplete.</p></div>
+      </div>
+      <div class="insight-card"><h3>Examine the underlying cases</h3><p>Automatic geometric matches, subject to source coverage and boundary quality. Open any row in Evolution to inspect the polygons and exact timestamps.</p>
+        <div class="insight-controls"><label>Find a parcel<input id="insight-search" placeholder="e.g. C8577" autocomplete="off"></label>
+          <label>Sort<select id="insight-sort"><option value="children">Most child parcels</option><option value="uneven">Most uneven</option><option value="area">Largest parent</option><option value="date">Most recent</option></select></label></div>
+        <div id="insight-cases"></div></div>
+      <details class="guide" open><summary>Method and limits · read before using a pattern</summary><div id="insight-method"></div></details>
+    </div></section>
+    <section class="pane" id="p-jobs"><div class="detail"><div id="jobs"></div><pre class="log" id="joblog"></pre></div></section>
+  </aside>
+  <div class="wrap">
+    <div class="mapbar" id="scout-mapbar"><label for="colour">colour by</label> <select id="colour">
+      <option value="margin_uplift">margin of new homes</option>
+      <option value="homes_uplift">new homes</option>
+      <option value="decision">decision</option>
+      <option value="access">access</option>
+    </select>
+    <label><input type="checkbox" id="zones" checked> plan zones</label></div>
+    <div class="mapbar" id="history-mapbar" hidden></div>
+    <div id="map"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<script src="/static/insights.js"></script>
+<script>
+window.addEventListener('error', e => { const t = document.getElementById('toast'); t.textContent = 'Error: ' + e.message; t.style.opacity = 1; console.error(e.message); });
+window.addEventListener('unhandledrejection', e => { const t = document.getElementById('toast'); t.textContent = 'Error: ' + (e.reason && e.reason.message || e.reason); t.style.opacity = 1; console.error(String(e.reason)); });
+const $ = s => document.querySelector(s);
+const api = async (path, opts) => {
+  const r = await fetch(path, opts);
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+};
+const post = (path, body) => api(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+const fmtM = v => v == null ? '–' : '€' + (v / 1e6).toFixed(2) + 'M';
+const fmt = new Intl.NumberFormat('en-GB');
+const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+function toast(t){ const e = $('#toast'); e.textContent = t; e.style.opacity = 1; setTimeout(() => e.style.opacity = 0, 2600); }
+
+let META, SNAP, LIST = {ranked: [], excluded: []}, BYID = {}, SELECTED = null, MAPDATA = null, map, HISTORY_DATE = null;
+
+function tab(t){
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));
+  if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
+  document.querySelector('main').classList.toggle('dashboard-mode', t === 'insights');
+  const archiveView = t === 'history' || t === 'insights';
+  $('#snapshot-control').hidden = archiveView;
+  $('#archive-context').hidden = !archiveView;
+  $('#btn-extract').hidden = archiveView;
+  $('#btn-analyse').hidden = archiveView;
+  $('#scout-mapbar').hidden = t === 'history';
+  $('#history-mapbar').hidden = t !== 'history';
+  $('#legend').hidden = t === 'history';
+  if (t === 'jobs') loadJobs();
+  if (map && map.getLayer('history-fill')) {
+    const historic = t === 'history';
+    ['parcels-fill','parcels-line','parcels-sel'].forEach(id => map.setLayoutProperty(id, 'visibility', historic ? 'none' : 'visible'));
+    ['history-fill','history-line','history-focus'].forEach(id => map.setLayoutProperty(id, 'visibility', historic ? 'visible' : 'none'));
+  }
+  if (map && t !== 'insights') requestAnimationFrame(() => map.resize());
+  if (t === 'history') return loadHistory();
+  if (t === 'insights') return loadInsights();
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => tab(b.dataset.t));
+
+function filters(){
+  const f = {in_scope: $('#f-scope').checked, require_access: $('#f-access').checked, hide_rejected: $('#f-rejected').checked,
+             exclude_under_construction: $('#f-construction').checked};
+  const u = $('#f-uplift').value; if (u !== '') f.min_uplift = +u;
+  return f;
+}
+
+async function loadList(){
+  const q = new URLSearchParams({snapshot: SNAP, filters: JSON.stringify(filters()), order: $('#f-order').value});
+  LIST = await api('/api/parcels?' + q);
+  BYID = {};
+  [...LIST.ranked, ...LIST.excluded].forEach(p => BYID[p.id] = p);
+  renderList(); paint();
+}
+
+function decisionBadge(d){
+  return d === 'approve' ? '<span class="badge">approved</span>' : d === 'reject' ? '<span class="badge bad">rejected</span>'
+       : d === 'hold' ? '<span class="badge warn">on hold</span>' : '';
+}
+
+function renderList(){
+  const s = $('#f-search').value.trim().toUpperCase().replace(/\s+/g, '');
+  const rows = LIST.ranked.filter(p => !s || p.ref.toUpperCase().replace(/\s+/g, '').endsWith(s.replace(/^CITYG/, '')));
+  $('#count').textContent = `${LIST.ranked.length} ranked · ${LIST.excluded.length} filtered out` + (s ? ` · ${rows.length} match` : '');
+  $('#rows').innerHTML = rows.slice(0, 400).map(p => `<tr class="item${p.id === SELECTED ? ' sel' : ''}" data-id="${p.id}">
+    <td class="r">${p.rank}</td><td><button type="button" class="parcel-open" data-id="${p.id}" aria-label="Open ${esc(p.ref)}"><b>${esc(p.ref.replace('Example City ', ''))}</b></button><br><span class="muted" style="font-size:12px">${fmt.format(Math.round(p.area))} m² · ${p.access}</span></td>
+    <td class="r">${p.homes_best ?? '–'}</td><td class="r">+${p.homes_uplift ?? 0}</td><td class="r">${fmtM(p.margin_uplift)}${p.machine_margin != null ? `<br><span class="badge" title="best machine result (${p.machine_run} run)">${p.machine_homes} · ${fmtM(p.machine_margin)}</span>` : ''}</td>
+    <td>${decisionBadge(p.decision)}${p.friction_count ? ` <span class="badge warn" title="friction flags">${p.friction_count}</span>` : ''}</td></tr>`).join('');
+  document.querySelectorAll('#rows .parcel-open').forEach(b => b.onclick = () => select(b.dataset.id, true));
+}
+
+async function select(id, fly){
+  SELECTED = id;
+  renderList(); paint();
+  tab('parcel');
+  $('#p-parcel').innerHTML = '<div class="empty">Loading…</div>';
+  const p = await api(`/api/parcel/${encodeURIComponent(id)}?snapshot=${SNAP}`);
+  renderParcel(p);
+  if (fly && MAPDATA) {
+    const f = MAPDATA.parcels.features.find(x => x.properties.id === id);
+    if (f) { const b = bbox(f.geometry); map.fitBounds(b, {padding: 120, maxZoom: 17, duration: REDUCED_MOTION ? 0 : 600}); }
+  }
+}
+
+function bbox(g){
+  let x0 = 180, y0 = 90, x1 = -180, y1 = -90;
+  const walk = c => typeof c[0] === 'number' ? (x0 = Math.min(x0, c[0]), y0 = Math.min(y0, c[1]), x1 = Math.max(x1, c[0]), y1 = Math.max(y1, c[1])) : c.forEach(walk);
+  walk(g.coordinates); return [[x0, y0], [x1, y1]];
+}
+
+function kv(pairs){ return '<div class="kv">' + pairs.map(([k, v]) => `<div>${k}</div><div class="r">${v ?? '–'}</div>`).join('') + '</div>'; }
+
+function renderParcel(p){
+  const yes = v => v ? 'yes' : 'no';
+  const last = (p.history || []).slice(-1)[0];
+  const ans = (last && last.answers) || {};
+  const m = p.manual || {};
+  const full = (p.runs || []).some(r => r.kind === 'full' && ['committed','pushed'].includes(r.status));
+  const next = p.access === 'unknown' ? 'Check legal and physical road access before a machine study.'
+    : p.machine_margin == null ? 'Run a quick machine study to replace this upper-bound estimate with a tested layout.'
+    : p.decision !== 'approve' ? 'Review uncertainties and record an approval, hold or rejection with a reason.'
+    : full ? 'Open the parcel branch presentation to inspect every full-study layout and its assumptions.'
+    : 'Launch a full study on this approved parcel to compare complete layouts.';
+  $('#p-parcel').innerHTML = `<div class="detail">
+    <h2>${esc(p.ref)}</h2>
+    <div class="muted" style="font-size:12.5px;margin-bottom:8px">${esc(p.project_id)} · snapshot ${esc(p.snapshot)} · ${p.rank ? 'rank ' + p.rank : esc(p.excluded || '')} ${decisionBadge(p.decision)}</div>
+    <div class="explain">${esc(p.explanation)}</div>
+    <div class="next-step"><b>Suggested next step</b><br>${esc(next)}</div>
+    <div id="plan-wrap"></div>
+    <div id="field-wrap"></div>
+    <h3>Potential (upper bound)</h3>${kv([['homes (best / max)', `${p.homes_best ?? '–'} / ${p.homes_max ?? '–'}`], ['living area per home', p.living_best ? p.living_best + ' m²' : null],
+      ['existing dwellings', p.dwellings], ['new homes', p.homes_uplift], ['margin, all homes', fmtM(p.margin_best)], ['margin, new homes', fmtM(p.margin_uplift)],
+      ['machine result', p.machine_margin != null ? `${p.machine_homes} homes, ${fmtM(p.machine_margin)} (${p.machine_run} run)` : 'not run yet']])}
+    <details class="guide"><summary>Upper bound vs tested machine result</summary><p>The upper bound screens many parcels quickly; it is not a drawn or approved plan. A quick machine run checks real parcel geometry and records a layout. Margins are estimates before land value and tax, not sale proceeds or a permit.</p></details>
+    <h3>Fit with the machine</h3>${kv([['area', fmt.format(Math.round(p.area)) + ' m²'], ['in machine scope', yes(p.in_scope)], ['access', p.access],
+      ['frontage', p.street_frontages ? `${p.street_contact_m} m on ${p.street_orientation}` : null], ['corner', yes(p.corner)],
+      ['water alongside', p.water_contact_m ? p.water_contact_m + ' m' : 'no'], ['carriageway inside', p.road_inside_m2 + ' m²'],
+      ['shape (fill of rectangle)', Math.round(100 * p.compactness) + ' %'], ['size', `${p.length_m} × ${p.width_m} m`]])}
+    <h3>Rules</h3>${kv([['kavel type', `${p.kavel_type} (${p.kavel_certainty})`], ['allowed types', (p.kavel_types_allowed || []).join(', ')],
+      ['roodkavel allowed', yes(p.red_allowed)], ['zones', Object.entries(p.zones || {}).map(([k, v]) => `${k} ${Math.round(v * 100)}%`).join('; ') || 'none']])}
+      ${(p.warnings || []).map(w => `<div class="badge warn" style="margin-top:6px">${esc(w)}</div>`).join(' ')}
+    <h3>Current use (AGENCYT)</h3>${kv([['buildings', p.buildings], ['footprint', p.footprint_m2 + ' m²'], ['share of allowed red', p.footprint_share_of_red != null ? Math.round(100 * p.footprint_share_of_red) + ' %' : null],
+      ['units / dwellings', `${p.units} / ${p.dwellings}`], ['living area existing', p.living_existing_m2 + ' m²'], ['built', p.year_min ? `${p.year_min}–${p.year_max}` : null],
+      ['construction in progress', yes(p.under_construction)], ['addresses', (p.addresses || []).join(', ')]])}
+    <h3>Time</h3>${kv([['parcel created', p.valid_from], ['parcel age', p.parcel_age_years + ' y'], ['scored with', p.scored_with ? `plan ${p.scored_with.plan} · rules ${p.scored_with.profile} · market ${p.scored_with.market}` : null]])}
+    <h3>Decision</h3>
+    <form id="decide"><div class="grid">
+      <label>decision<select name="decision"><option value="approve">approve</option><option value="hold">on hold</option><option value="reject">reject</option></select></label>
+      <label>kavel type<select name="kavel_type">${['standaard', 'landbouw', 'landschap'].map(k => `<option ${(ans.kavel_type || p.kavel_type) === k ? 'selected' : ''}>${k}</option>`).join('')}</select></label>
+      <label>homes to explore<input name="n" value="${esc(ans.n || (p.homes_best ? `${Math.max(1, Math.floor(p.homes_best / 2))}-${p.homes_best}` : '1-5'))}"></label>
+      <label>home types<select name="homes"><option value="equal">equal</option><option value="mixed" ${ans.homes === 'mixed' ? 'selected' : ''}>equal + two types</option></select></label>
+      <label>carriageway inside<select name="road_strip"><option value="counted">counts as own infra</option><option value="can-be-excluded" ${ans.road_strip === 'can-be-excluded' ? 'selected' : ''}>can be handed over</option></select></label>
+      <label>BOPA farming 2/3<select name="bopa_landbouw"><option value="">no</option><option value="1" ${ans.bopa_landbouw ? 'selected' : ''}>yes</option></select></label>
+      <label class="full">prior permits, easements, deeds<input name="permits" value="${esc(ans.permits || '')}"></label>
+      <label class="full">reason<textarea name="reason" rows="2"></textarea></label>
+    </div><div class="actions"><button class="primary" type="submit">Record decision</button>
+      <button type="button" id="btn-quick">Quick machine run</button>
+      <button type="button" id="btn-launch" ${p.decision === 'approve' ? '' : 'disabled title="approve first"'}>Launch full study</button></div></form>
+    <h3>Manual data</h3>
+    <form id="manual"><div class="grid">
+      <label>for sale<select name="for_sale"><option value="">unknown</option><option value="1" ${m.for_sale === 1 ? 'selected' : ''}>yes</option><option value="0" ${m.for_sale === 0 ? 'selected' : ''}>no</option></select></label>
+      <label>WOZ value (€)<input name="woz_eur" type="number" value="${m.woz_eur ?? ''}"></label>
+      <label>owner<select name="owner_type">${['unknown', 'private', 'municipality', 'state'].map(k => `<option ${m.owner_type === k ? 'selected' : ''}>${k}</option>`).join('')}</select></label>
+      <label class="full">note<input name="note"></label>
+    </div><div class="actions"><button type="submit">Save</button></div></form>
+    <h3>Ask the assistant</h3>
+    <form id="ask"><label for="ask-question">Question</label><textarea id="ask-question" name="question" rows="2" style="width:100%" placeholder="e.g. check access and prior permits…"></textarea>
+      <div class="actions"><button type="submit">Ask (opencode, default model; answer saved as a note)</button></div></form>
+    <h3>History</h3><div class="history">${(p.history || []).map(d => `<div>${esc(d.created)} · <b>${esc(d.decision)}</b> ${esc(d.reason)} <span class="muted">${esc(JSON.stringify(d.answers))}</span></div>`).join('') || '<div class="muted">no decisions yet</div>'}
+      ${(p.notes || []).map(n => `<div>${esc(n.created)} · note (${esc(n.source)}): ${esc(n.text)}</div>`).join('')}
+      ${(p.runs || []).map(r => `<div>${esc(r.started)} · ${esc(r.kind)} run · ${esc(r.status)} ${r.branch ? '· ' + esc(r.branch) : ''}</div>`).join('')}</div>
+  </div>`;
+  $('#decide').onsubmit = async e => {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(e.target));
+    const answers = {kavel_type: fd.kavel_type, n: fd.n, homes: fd.homes, road_strip: fd.road_strip};
+    if (fd.bopa_landbouw) answers.bopa_landbouw = true;
+    if (fd.permits) answers.permits = fd.permits;
+    try { await post('/api/decide', {snapshot: SNAP, id: p.id, decision: fd.decision, reason: fd.reason, answers}); toast('Decision recorded'); await loadList(); select(p.id); }
+    catch (err) { toast(err.message); }
+  };
+  $('#manual').onsubmit = async e => {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(e.target));
+    const body = {snapshot: SNAP, id: p.id, owner_type: fd.owner_type, note: fd.note};
+    if (fd.for_sale !== '') body.for_sale = fd.for_sale === '1';
+    if (fd.woz_eur !== '') body.woz_eur = +fd.woz_eur;
+    try { await post('/api/manual', body); toast('Saved'); select(p.id); } catch (err) { toast(err.message); }
+  };
+  $('#ask').onsubmit = e => { e.preventDefault(); const q = new FormData(e.target).get('question').trim(); if (q) job('ask', {parcel: p.ref, question: q}); };
+  $('#btn-quick').onclick = () => job('quick', {parcel: p.ref});
+  $('#btn-launch').onclick = () => { if (confirm(`Create the branch for ${p.ref} and run the full machine?`)) job('launch', {parcel: p.ref}); };
+  loadPlan(p.id);
+  loadFields(p);
+}
+
+/* optimised land division (drawing of the machine's chosen proposals) */
+const PLAN_LAYERS = [['public_strip','var(--edge)','public edge path (2 m)'],['berm','var(--edge)','shared-path verge'],
+  ['farming','var(--farm)','located farming remainder'],['pond','var(--water)','drawn water area'],['lane','var(--lane)','vehicle path'],
+  ['driveway','var(--drive)','resident parking'],['visitor_bay','var(--drive)','visitor parking'],
+  ['roodkavel','var(--zone)','house and garden zone'],['annex','var(--wing)','ground-floor wing'],['core','var(--core)','home footprint']];
+function planSvgHtml(S, p){
+  const P = (d, fill, extra='') => d ? `<path d="${d}" fill="${fill}" ${extra}/>` : '';
+  const labels = (S.labels || []).map(l => `<text x="${l.x}" y="${l.y}" font-size="${l.size}" fill="${l.color}" text-anchor="middle" pointer-events="none"${l.rot ? ` transform="rotate(${l.rot} ${l.x} ${l.y})"` : ''}>${esc(l.text)}</text>`).join('');
+  let h = P(S.road,'var(--road)','opacity=".45"') + P(S.water,'var(--water)','opacity=".7"');
+  (p.plots || []).forEach((l, i) => { h += `<path d="${l.d}" fill="var(--farm)" stroke="var(--ink)" stroke-width=".22" class="plot"><title>Plot ${i+1}: ${fmt.format(l.area)} m², ${l.living} m² home</title></path>`; });
+  PLAN_LAYERS.forEach(([k, c]) => { if (p.layers[k]) h += `<path d="${p.layers[k]}" fill="${c}" pointer-events="none"/>`; });
+  (p.plots || []).forEach((l, i) => { h += `<text x="${l.cx}" y="${l.cy}" font-size="${S.font * 0.7}" text-anchor="middle" fill="var(--muted)" pointer-events="none">${i+1}</text>`; });
+  return h + `<path d="${S.parcel}" fill="none" stroke="var(--ink)" stroke-width=".4" pointer-events="none"/>` + labels;
+}
+function planLegendHtml(){
+  return [['var(--farm)','own plot']].concat(PLAN_LAYERS.map(([k, c, t]) => [c, t]))
+    .map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('');
+}
+async function loadPlan(id){
+  const wrap = document.getElementById('plan-wrap');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  let pl;
+  try { pl = await api(`/api/parcel/${encodeURIComponent(id)}/plan`); } catch (e) { return; }
+  if (id !== SELECTED) return;                                   // the selection changed while loading
+  if (!pl || !pl.proposals || !pl.proposals.length) return;
+  renderPlanPayload(wrap, pl);
+}
+function renderPlanPayload(wrap, pl){
+  const S = pl.site;
+  wrap.innerHTML = `<h3>Exploratory land division <span class="muted" style="font-size:11px;text-transform:none">(${esc(pl.kind)} run)</span></h3>
+    <div class="plan-pills" id="plan-pills"></div>
+    <div class="plan-box"><svg id="plan-svg" viewBox="${pl.viewbox}"></svg></div>
+    <div class="plan-legend" id="plan-legend"></div><div class="plan-checks"></div><div class="plan-conditions"></div>`;
+  const pills = wrap.querySelector('#plan-pills');
+  pills.innerHTML = pl.proposals.map((p, i) => `<button class="pill" data-i="${i}" aria-pressed="${i === 0}">${esc(p.title)}</button>`).join('');
+  const draw = i => {
+    wrap.querySelector('#plan-svg').innerHTML = planSvgHtml(S, pl.proposals[i]);
+    wrap.querySelector('#plan-legend').innerHTML = planLegendHtml();
+    const checks=pl.proposals[i].spatial_checks||[];
+    wrap.querySelector('.plan-checks').innerHTML=checks.length?`<p class="muted">Spatial diagnostics: ${checks.filter(c=>c.status==='pass').length} pass · ${checks.filter(c=>c.status==='fail').length} fail · ${checks.filter(c=>c.status==='unknown').length} not verified</p>${checks.filter(c=>c.status!=='pass').map(c=>`<span class="badge warn" title="${esc(c.detail)}">${esc(c.rule)}: ${esc(c.status)}</span>`).join(' ')}`:'';
+    wrap.querySelector('.plan-conditions').innerHTML=(pl.proposals[i].conditions||[]).map(text=>`<p class="muted">• ${esc(text)}</p>`).join('');
+    pills.querySelectorAll('.pill').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+  };
+  pills.querySelectorAll('.pill').forEach(b => b.onclick = () => draw(+b.dataset.i));
+  draw(0);
+}
+
+/* Nearby parcels are suggestions only. The user explicitly supplies the shared-field
+   evidence and identifies the residential subarea before a field can be studied. */
+async function loadFields(p){
+  const wrap = document.getElementById('field-wrap');
+  if (!wrap) return;
+  try {
+    const [nearby, fields] = await Promise.all([
+      api(`/api/field-suggestions/${encodeURIComponent(p.id)}?snapshot=${encodeURIComponent(SNAP)}`),
+      api(`/api/fields?parcel=${encodeURIComponent(p.id)}&snapshot=${encodeURIComponent(SNAP)}`)]);
+    if (p.id !== SELECTED || !document.getElementById('field-wrap')) return;
+    wrap.innerHTML = `<h3>Possible shared development fields</h3>
+      <p class="muted">A shared boundary is only a geometric lead. Confirm the planning field and the housing subarea from documents before combining land budgets. A machine result is not a permit.</p>
+      ${nearby.length ? `<form id="confirm-field"><div class="grid">
+        <label>Adjacent parcel<select name="neighbor">${nearby.map(x => `<option value="${esc(x.id)}">${esc(x.ref)} · ${x.shared_edge_m} m shared edge</option>`).join('')}</select></label>
+        <label>Housing subarea<select name="housing"><option value="selected">Selected parcel</option><option value="neighbor">Adjacent parcel</option><option value="both">Both parcels</option></select></label>
+        <label>Kavel type for the field<select name="kavel_type" required><option value="">Select type…</option>${['standaard','landbouw','landschap'].map(k=>`<option value="${k}">${k}</option>`).join('')}</select></label>
+        <label>Homes to screen<input name="n" value="2-5" pattern="[0-9]+(-[0-9]+)?" required></label>
+        <label>Home types<select name="homes"><option value="equal">Equal</option><option value="mixed">Mixed</option></select></label>
+        <label class="full">Evidence of one shared planning field<input name="evidence" required placeholder="Plan, initiative or decision reference"></label>
+        <label class="full">Source of the housing subarea<input name="residential_source" required placeholder="Drawing and date"></label>
+      </div><div class="actions"><button type="submit">Record field assumption</button></div></form>` : '<p class="muted">No adjacent cadastral boundary of sufficient length found in this snapshot.</p>'}
+      <div id="confirmed-fields">${fields.map(f => {const run=f.last_run, summary=run?.summary||{}; return `<div class="card" style="margin:10px 0">
+        <b>${esc(f.parts.join(' + '))}</b> · snapshot ${esc(f.snapshot)}<br>
+        <span class="muted">User evidence: ${esc(f.evidence)} · housing source: ${esc(f.residential_source)} · housing parts: ${esc(f.residential_parts.join(', '))}</span><br>
+        ${run ? `<span class="muted">${esc(run.status)} · ${(summary.proposals||[]).map(x=>`${esc(x.topology||'grid')}: ${x.n} homes, ${x.living_total} m² total, ${fmtM(x.margin)} illustrative margin`).join('; ') || 'no selected tested layout'}</span><br>` : ''}
+        ${(summary.limitations||[]).map(text=>`<span class="badge warn">${esc(text)}</span>`).join(' ')}
+        <button type="button" class="field-quick" data-id="${esc(f.id)}">Quick field study</button>
+        <div class="field-plan" data-id="${esc(f.id)}"></div></div>`}).join('')}</div>`;
+    const form=wrap.querySelector('#confirm-field');
+    if (form) form.onsubmit=async e=>{
+      e.preventDefault();
+      const d=Object.fromEntries(new FormData(form));
+      const housing=d.housing==='both'?[p.id,d.neighbor]:[d.housing==='neighbor'?d.neighbor:p.id];
+      try {
+        await post('/api/fields', {snapshot:SNAP,parts:[p.id,d.neighbor],residential_parts:housing,
+          evidence:d.evidence,residential_source:d.residential_source,options:{kavel_type:d.kavel_type,n:d.n,homes:d.homes}});
+        toast('Field recorded; planning rights remain to be verified'); loadFields(p);
+      } catch(err){toast(err.message)}
+    };
+    wrap.querySelectorAll('.field-quick').forEach(b=>b.onclick=()=>job('field-quick',{field:b.dataset.id}));
+    fields.forEach(async f=>{
+      if (!f.last_run?.summary?.proposals?.length) return;
+      const container=[...wrap.querySelectorAll('.field-plan')].find(x=>x.dataset.id===f.id);
+      try {
+        const drawing=await api(`/api/field/${encodeURIComponent(f.id)}/plan`);
+        if (p.id===SELECTED && container?.isConnected && drawing.run_id===f.last_run.id) renderPlanPayload(container,drawing);
+      } catch(err){/* A run may have a summary without a drawing. */}
+    });
+  } catch(err){if (p.id===SELECTED) wrap.textContent=`Field data unavailable: ${err.message}`}
+}
+
+async function job(kind, args){
+  try { const j = await post('/api/jobs', {kind, args}); toast(`Started: ${j.argv.join(' ')}`); tab('jobs'); }
+  catch (err) { toast(err.message); }
+}
+
+async function loadJobs(){
+  const jobs = await api('/api/jobs');
+  const running = jobs.filter(j => j.status === 'running').length;
+  $('#jobstate').textContent = running ? `${running} job${running > 1 ? 's' : ''} running` : '';
+  $('#jobs').innerHTML = jobs.length ? '<table>' + jobs.map(j => `<tr class="item" data-id="${j.id}"><td><button class="job-open" type="button" data-id="${j.id}" aria-label="View log for job ${j.id}">#${j.id}</button></td><td>${esc(j.kind)} <span class="muted">${esc(j.args)}</span></td>
+    <td>${j.status === 'running' ? '<span class="badge warn">running</span>' : j.status === 'done' ? '<span class="badge">done</span>' : `<span class="badge bad">${esc(j.status)}</span>`}</td><td class="muted">${esc(j.started)}</td></tr>`).join('') + '</table>'
+    : '<div class="empty">No jobs yet. Every step is started by hand: New extraction, Analyse, Quick machine run, Launch full study.</div>';
+  document.querySelectorAll('#jobs .job-open').forEach(b => b.onclick = async () => { $('#joblog').textContent = (await api(`/api/jobs/${b.dataset.id}/log`)).log; });
+}
+setInterval(() => { if ($('#p-jobs').classList.contains('on') || $('#jobstate').textContent) loadJobs(); }, 4000);
+
+/* cadastral geometry history, independent of the scout rankings and machine proposals */
+async function loadHistory(){
+  const meta = await api('/api/history/meta');
+  if (!meta.ready) {
+    $('#history-info').innerHTML = '<div class="history-note">No historical archive imported yet. Import the AGENCYP initial delivery to see observed versions.</div>';
+    $('#history-detail').innerHTML = '';
+    $('#history-timeline').textContent = '';
+    $('#history-events').textContent = 'Import the archive to see geometric changes.';
+    return;
+  }
+  const date = $('#history-date');
+  if (!date.value) date.value = new Date().toISOString().slice(0, 10);
+  date.min = meta.first_observed; date.max = new Date().toISOString().slice(0, 10);
+  $('#history-info').innerHTML = `<div class="history-note">Historical coverage is unverified. Old parcels absent from the AGENCYP delivery may be missing, especially before ${esc(meta.first_expiry_in_archive || 'the first recorded expiry')}. This map shows observed polygons, not a complete reconstruction.</div>
+    <div class="muted">${fmt.format(meta.versions)} recorded versions · earliest recorded start ${esc(meta.first_observed)} · ${meta.imports.length} source import(s)</div><div id="history-count"></div>`;
+  $('#history-timeline').innerHTML = `<table><thead><tr><th>year</th><th class="r">observed</th><th class="r">ends recorded</th><th>coverage</th></tr></thead><tbody>${meta.timeline.map(r =>
+    `<tr><td><button data-date="${esc(r.date)}">${r.year}</button></td><td class="r">${fmt.format(r.observed)}</td><td class="r">${fmt.format(r.ended)}</td><td>${esc(r.coverage)}</td></tr>`).join('')}</tbody></table>`;
+  document.querySelectorAll('#history-timeline button').forEach(b => b.onclick = () => { date.value = b.dataset.date; drawHistory(date.value); });
+  const years = $('#history-year');
+  if (!years.options.length) {
+    years.innerHTML = meta.timeline.map(r => `<option>${r.year}</option>`).join('');
+    years.value = String(new Date().getFullYear());
+  }
+  await drawHistory(date.value);
+  await loadHistoryEvents(years.value);
+}
+async function loadHistoryEvents(year){
+  if (!year) return;
+  const events = await api('/api/history/events?year=' + encodeURIComponent(year));
+  if (!$('#p-history').classList.contains('on') || $('#history-year').value !== year) return;
+  const counts = {};
+  events.forEach(e => counts[e.type] = (counts[e.type] || 0) + 1);
+  const priority = {split:0,shape_change:1,boundary_transfer:2,partial:3,successor:4,unresolved:5};
+  const shown = [...events].sort((a,b) => (priority[a.type] ?? 9)-(priority[b.type] ?? 9) || b.date.localeCompare(a.date)).slice(0,80);
+  $('#history-events').innerHTML = `<div class="history-note">Geometric classifications only; a split in the cadastre is not proof of municipal approval.</div>
+    <p>${fmt.format(events.length)} changes recorded: ${Object.entries(counts).map(([k,v]) => `${fmt.format(v)} ${esc(k.replaceAll('_',' '))}`).join(' · ') || 'none in this archive (not evidence that no changes occurred)'}.</p>
+    ${shown.map(e => `<button class="history-version" data-id="${esc(e.id)}"><b>${esc(e.ref)}</b> · ${esc(e.date.slice(0,10))} · ${esc(e.type.replaceAll('_',' '))}
+      ${e.children.length ? '<br>→ ' + e.children.map(c => esc(c.ref)).join(', ') : ''}</button>`).join('')}
+    ${events.length > shown.length ? `<div class="muted">Showing ${shown.length} of ${fmt.format(events.length)} changes. Select a parcel on the map to see its full history.</div>` : ''}`;
+  document.querySelectorAll('#history-events .history-version').forEach(b => b.onclick = () => historyParcel(b.dataset.id));
+}
+async function drawHistory(date){
+  HISTORY_DATE = date;
+  if (!map || !map.getSource('history')) return;
+  const data = await api('/api/history/map?date=' + encodeURIComponent(date));
+  if (HISTORY_DATE !== date || !$('#p-history').classList.contains('on')) return;
+  map.getSource('history').setData(data);
+  map.getSource('history-focus').setData({type:'FeatureCollection',features:[]});
+  const count = $('#history-count');
+  if (count) count.textContent = `${fmt.format(data.features.length)} observed parcels on ${date}`;
+  $('#history-mapbar').innerHTML = `<span class="badge">${esc(date)}</span> ${fmt.format(data.features.length)} observed outlines · incomplete historical coverage`;
+  $('#history-detail').innerHTML = '';
+}
+async function historyParcel(id){
+  const d = await api('/api/history/parcel/' + encodeURIComponent(id));
+  if (!$('#p-history').classList.contains('on')) return;
+  const links = a => a.length ? a.map(x => `<button class="history-link" data-id="${esc(x.id)}">${esc(x.ref)} (${fmt.format(x.overlap_m2)} m² overlap)</button>`).join(' ') : '<span class="muted">none recorded (archive may be incomplete)</span>';
+  $('#history-detail').innerHTML = `<h3>${esc(d.ref || id)}</h3>
+    <div class="kv"><div>predecessors</div><div>${links(d.predecessors)}</div><div>successors</div><div>${links(d.successors)}</div></div>
+    <h3>Recorded versions</h3>${d.versions.map((v, i) => `<button class="history-version" data-i="${i}"><b>${esc(v.start.slice(0,10))}</b> → ${esc(v.end ? v.end.slice(0,10) : 'current')}<br>
+      ${fmt.format(v.area_m2)} m² · perimeter ${fmt.format(v.perimeter_m)} m · compactness ${v.compactness} · length/width ${v.elongation ?? '–'}</button>`).join('')}`;
+  document.querySelectorAll('#history-detail .history-link').forEach(b => b.onclick = () => historyParcel(b.dataset.id));
+  const show = i => {
+    const g = d.versions[i].geometry;
+    map.getSource('history-focus').setData({type:'Feature',geometry:g,properties:{}});
+    map.fitBounds(bbox(g), {padding:100,maxZoom:17,duration:REDUCED_MOTION ? 0 : 450});
+  };
+  document.querySelectorAll('#history-detail .history-version').forEach(b => b.onclick = () => show(+b.dataset.i));
+  if (d.versions.length) show(d.versions.length - 1);
+}
+$('#history-date').onchange = e => drawHistory(e.target.value);
+$('#history-year').onchange = e => loadHistoryEvents(e.target.value);
+$('#btn-history-import').onclick = () => job('history-import', {snapshot: SNAP});
+$('#btn-history-export').onclick = () => job('history-export', {date: $('#history-date').value});
+
+/* map */
+const PALETTE = {
+  margin_uplift: [[0, '#d9e8df'], [250000, '#a7cdb6'], [500000, '#6fae8a'], [1000000, '#3d8a63'], [1500000, '#1f5f41']],
+  homes_uplift: [[0, '#d9e8df'], [2, '#a7cdb6'], [4, '#6fae8a'], [8, '#3d8a63'], [12, '#1f5f41']],
+};
+function colourExpr(){
+  const c = $('#colour').value;
+  if (c === 'decision') return ['match', ['get', 'decision'], 'approve', '#2f6b4f', 'reject', '#a23b2c', 'hold', '#c7922e', '#bdbdb4'];
+  if (c === 'access') return ['match', ['get', 'access'], 'street', '#2f6b4f', 'driveway', '#c7922e', 'unknown', '#a23b2c', '#bdbdb4'];
+  const steps = PALETTE[c];
+  return ['case', ['==', ['get', 'ranked'], 1], ['step', ['coalesce', ['get', c], 0], steps[0][1], ...steps.slice(1).flat()], '#bdbdb4'];
+}
+function legend(){
+  const c = $('#colour').value;
+  const item = (col, t) => `<div><i style="background:${col}"></i>${t}</div>`;
+  let h = '';
+  if (c === 'decision') h = item('#2f6b4f', 'approved') + item('#c7922e', 'on hold') + item('#a23b2c', 'rejected') + item('#bdbdb4', 'no decision');
+  else if (c === 'access') h = item('#2f6b4f', 'street') + item('#c7922e', 'driveway') + item('#a23b2c', 'not found');
+  else h = PALETTE[c].map(([v, col]) => item(col, c === 'margin_uplift' ? '≥ ' + fmtM(v) : '≥ ' + v + ' new homes')).join('') + item('#bdbdb4', 'filtered out');
+  $('#legend').innerHTML = h;
+}
+function paint(){
+  if (!map || !MAPDATA || !map.getSource('parcels')) return;
+  MAPDATA.parcels.features.forEach(f => {
+    const p = BYID[f.properties.id] || {};
+    Object.assign(f.properties, {ranked: p.rank ? 1 : 0, margin_uplift: p.margin_uplift, homes_uplift: p.homes_uplift, decision: p.decision || '',
+                                 access: p.access || '', sel: f.properties.id === SELECTED ? 1 : 0});
+  });
+  map.getSource('parcels').setData(MAPDATA.parcels);
+  map.setPaintProperty('parcels-fill', 'fill-color', colourExpr());
+  legend();
+}
+async function initMap(){
+  map = new maplibregl.Map({container: 'map', center: [5.30, 52.345], zoom: 12.3, attributionControl: {compact: true},
+    style: {version: 8, sources: {brt: {type: 'raster', tileSize: 256,
+      tiles: ['https://service.agencyp.nl/brt/achtergrondkaart/wmts/v2_0/grijs/EPSG:3857/{z}/{x}/{y}.png'],
+      attribution: 'Kaartgegevens © AgencyR (AGENCYP)'}}, layers: [{id: 'brt', type: 'raster', source: 'brt'}]}});
+  map.addControl(new maplibregl.NavigationControl(), 'top-right');
+  document.body.dataset.stage = 'map-created';
+  await new Promise(r => map.on('load', r));
+  document.body.dataset.stage = 'map-loaded';
+  MAPDATA = await api('/api/map?snapshot=' + SNAP);
+  document.body.dataset.stage = 'data-loaded';
+  map.addSource('zones', {type: 'geojson', data: MAPDATA.zones});
+  map.addSource('parcels', {type: 'geojson', data: MAPDATA.parcels});
+  map.addSource('history', {type: 'geojson', data: {type:'FeatureCollection', features:[]}});
+  map.addSource('history-focus', {type: 'geojson', data: {type:'FeatureCollection', features:[]}});
+  map.addLayer({id: 'zones-line', type: 'line', source: 'zones', filter: ['in', ['get', 'kind'], ['literal', ['Bestemmingsplangebied', 'Gebiedsaanduiding', 'Functieaanduiding']]],
+    paint: {'line-color': ['match', ['get', 'kind'], 'Bestemmingsplangebied', '#1d1f1c', '#7a5bb5'], 'line-width': ['match', ['get', 'kind'], 'Bestemmingsplangebied', 2, 1.2],
+            'line-dasharray': [3, 2]}});
+  map.addLayer({id: 'parcels-fill', type: 'fill', source: 'parcels', paint: {'fill-color': '#bdbdb4', 'fill-opacity': 0.72}});
+  map.addLayer({id: 'parcels-line', type: 'line', source: 'parcels', paint: {'line-color': '#ffffff', 'line-width': 0.6}});
+  map.addLayer({id: 'parcels-sel', type: 'line', source: 'parcels', filter: ['==', ['get', 'sel'], 1], paint: {'line-color': '#d0582c', 'line-width': 3}});
+  map.addLayer({id: 'history-fill', type: 'fill', source: 'history', layout: {visibility:'none'},
+    paint: {'fill-color':'#b9d39a','fill-opacity':0.65}});
+  map.addLayer({id: 'history-line', type: 'line', source: 'history', layout: {visibility:'none'},
+    paint: {'line-color':'#2f6b4f','line-width':0.8}});
+  map.addLayer({id: 'history-focus', type: 'line', source: 'history-focus', layout: {visibility:'none'},
+    paint: {'line-color':'#d0582c','line-width':3}});
+  map.on('click', 'parcels-fill', e => select(e.features[0].properties.id, false));
+  map.on('click', 'history-fill', e => historyParcel(e.features[0].properties.id));
+  map.on('mouseenter', 'parcels-fill', () => map.getCanvas().style.cursor = 'pointer');
+  map.on('mouseleave', 'parcels-fill', () => map.getCanvas().style.cursor = '');
+  const pop = new maplibregl.Popup({closeButton: false, closeOnClick: false});
+  map.on('mousemove', 'parcels-fill', e => {
+    const p = BYID[e.features[0].properties.id] || {};
+    pop.setLngLat(e.lngLat).setHTML(`<b>${esc(p.ref || e.features[0].properties.ref)}</b><br>${p.rank ? `#${p.rank} · ${p.homes_best} homes (+${p.homes_uplift}) · ${fmtM(p.margin_uplift)}` : esc(p.excluded || '')}`).addTo(map);
+  });
+  map.on('mouseleave', 'parcels-fill', () => pop.remove());
+  const area = MAPDATA.zones.features.find(f => f.properties.kind === 'Bestemmingsplangebied');
+  if (area) map.fitBounds(bbox(area.geometry), {padding: 30, duration: 0});
+  paint();
+  map.triggerRepaint();
+  document.body.dataset.stage = 'painted';
+}
+$('#colour').onchange = paint;
+$('#zones').onchange = e => map.setLayoutProperty('zones-line', 'visibility', e.target.checked ? 'visible' : 'none');
+['#f-scope', '#f-access', '#f-rejected', '#f-construction', '#f-order', '#f-uplift'].forEach(s => $(s).onchange = loadList);
+$('#f-search').oninput = renderList;
+$('#btn-extract').onclick = () => { if (confirm('Download a new dated snapshot of the whole region (about 3 minutes)?')) job('extract', {}); };
+$('#btn-analyse').onclick = () => job('analyse', {snapshot: SNAP});
+
+(async function(){
+  META = await api('/api/meta');
+  $('#region').textContent = META.region.split('_').map(x => x.charAt(0).toUpperCase() + x.slice(1)).join(' · ');
+  if (!META.latest) { $('#rows').innerHTML = ''; $('#count').textContent = 'No snapshot yet: start a New extraction.'; return; }
+  SNAP = META.latest;
+  $('#snapshot').innerHTML = META.snapshots.map(s => `<option ${s === SNAP ? 'selected' : ''}>${s}</option>`).join('');
+  $('#snapshot').onchange = async e => { SNAP = e.target.value; MAPDATA = await api('/api/map?snapshot=' + SNAP); map.getSource('parcels').setData(MAPDATA.parcels); loadList(); };
+  await loadList();
+  const initial = location.hash.slice(1);
+  if (['parcel','history','insights','jobs'].includes(initial)) tab(initial);
+  initMap().then(() => { if ($('#p-history').classList.contains('on')) tab('history'); });
+})();
+</script>
+</body>
+</html>
